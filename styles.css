@@ -1030,58 +1030,156 @@ kbd {
 }
 
 .conclusion-chapter {
-  background: linear-gradient(135deg, var(--gold-soft), var(--primary-soft));
-  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, #132D32 0%, #114E52 55%, #184354 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(212, 166, 74, 0.48);
+  box-shadow: var(--shadow-md);
 }
 
 .conclusion-chapter .chapter-header {
-  border-bottom-color: var(--gold-border);
+  border-bottom-color: rgba(212, 166, 74, 0.35);
 }
 
-.conclusion-quote {
-  margin: 0 0 18px;
-  padding: 18px 22px;
-  background: var(--surface);
-  border-left: 5px solid var(--accent);
-  border-radius: var(--radius-md);
-  font-size: 17px;
+.conclusion-chapter .chapter-kicker {
+  color: #FDE68A;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(237, 209, 121, 0.45);
+}
+
+.conclusion-chapter h2 {
+  color: #ffffff;
+}
+
+.conclusion-chapter .chapter-lead {
+  color: rgba(255, 255, 255, 0.90);
+}
+
+.memorial-scroll.conclusion-scroll {
+  flex: none;
+  width: 100%;
+  max-width: 780px;
+  margin: 4px auto 6px;
+}
+
+.memorial-inner.conclusion-scroll-inner {
+  padding: 20px 28px 22px;
+  gap: 12px;
+  align-items: stretch;
+  text-align: left;
+}
+
+.conclusion-calligraphy-title {
+  margin: 0;
+  text-align: center;
+  font-family: "BakudaiBrush", "DFKai-SB", "BiauKai", "標楷體", serif;
+  font-size: clamp(22px, 2.5vw, 31px);
   font-weight: 700;
-  line-height: 1.8;
-  box-shadow: var(--shadow-sm);
+  line-height: 1.45;
+  color: #A82419;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
 }
 
-.conclusion-signoff {
+.conclusion-scroll-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3.5px solid rgba(168, 36, 25, 0.65);
+  background: rgba(255, 251, 240, 0.55);
+  border-radius: 6px;
+  font-family: "Noto Serif TC", "DFKai-SB", "PMingLiU", serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.85;
+  color: #3A261E;
+}
+
+.conclusion-scroll-note {
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.78;
+  color: #4D382E;
+}
+
+.conclusion-scroll-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(168, 36, 25, 0.28);
 }
 
-.conclusion-note {
-  flex: 1 1 320px;
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-.author-seal-badge {
+.conclusion-author-colophon {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  border: 1.5px solid var(--gold);
-  box-shadow: var(--shadow-sm);
-  flex-shrink: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 
-.author-seal-badge img {
+.conclusion-author-colophon img {
   width: 50px;
   height: 50px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid var(--accent);
+  border: 2px solid #C98A1B;
+  box-shadow: 0 2px 8px rgba(42, 33, 28, 0.18);
+  flex-shrink: 0;
+}
+
+.conclusion-author-colophon strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #3A261E;
+}
+
+.conclusion-author-colophon span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7A2B20;
+}
+
+.memorial-seal.conclusion-seal {
+  position: static;
+  right: auto;
+  bottom: auto;
+  font-family: "BakudaiBrush", "DFKai-SB", "BiauKai", "標楷體", serif;
+}
+
+html[data-view="mobile"] .memorial-inner.conclusion-scroll-inner {
+  padding: 16px 16px 18px;
+  gap: 10px;
+}
+
+html[data-view="mobile"] .conclusion-calligraphy-title {
+  font-size: 23px;
+}
+
+html[data-view="mobile"] .conclusion-scroll-quote {
+  padding: 10px 12px;
+  font-size: 15.5px;
+  line-height: 1.78;
+}
+
+html[data-view="mobile"] .conclusion-scroll-note {
+  font-size: 14.8px;
+  line-height: 1.72;
+}
+
+html[data-view="mobile"] .conclusion-scroll-footer {
+  gap: 10px;
+  padding-top: 12px;
+}
+
+html[data-view="mobile"] .memorial-seal.conclusion-seal {
+  width: 46px;
+  height: 46px;
+  font-size: 30px;
 }
 
 .author-seal-badge strong {
