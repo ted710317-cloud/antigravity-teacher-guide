@@ -1104,10 +1104,10 @@ kbd {
 
 .conclusion-scroll-footer {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   margin-top: 6px;
   padding-top: 14px;
   border-top: 1px dashed rgba(168, 36, 25, 0.28);
@@ -1117,6 +1117,8 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
   font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 
@@ -1148,11 +1150,12 @@ kbd {
   position: static;
   right: auto;
   bottom: auto;
+  margin-left: auto;
   font-family: "BakudaiBrush", "DFKai-SB", "BiauKai", "標楷體", serif;
 }
 
 html[data-view="mobile"] .memorial-inner.conclusion-scroll-inner {
-  padding: 16px 16px 18px;
+  padding: 16px 14px 18px;
   gap: 10px;
 }
 
@@ -1172,14 +1175,32 @@ html[data-view="mobile"] .conclusion-scroll-note {
 }
 
 html[data-view="mobile"] .conclusion-scroll-footer {
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 8px;
   padding-top: 12px;
 }
 
+html[data-view="mobile"] .conclusion-author-colophon {
+  gap: 9px;
+}
+
+html[data-view="mobile"] .conclusion-author-colophon img {
+  width: 42px;
+  height: 42px;
+}
+
+html[data-view="mobile"] .conclusion-author-colophon strong {
+  font-size: 14.5px;
+}
+
+html[data-view="mobile"] .conclusion-author-colophon span {
+  font-size: 11.5px;
+}
+
 html[data-view="mobile"] .memorial-seal.conclusion-seal {
-  width: 46px;
-  height: 46px;
-  font-size: 30px;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
 }
 
 .author-seal-badge strong {
