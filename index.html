@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="國小現場 朕 老師實戰整理：從 Google Antigravity 安裝、MCP 設定到 13 套教學現場技能（國語考卷、會考作文批改、說數學影音、社會 4F、輔導系統同步與數學遊戲吧），直接複製範本立即應用在班級。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="Google Antigravity 教師實戰推廣手冊｜朕 老師" />
+  <meta property="og:description" content="從問答聊天進化為會動手幫忙批改、出卷與填表的 AI 助教。收錄 13 套教學實戰技能包、8 套數學遊戲與班級經營工具一鍵建立精靈。" />
+  <meta property="og:image" content="./assets/teacher-avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("agy_guide_theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (_) {}
+  </script>
+  <title>Google Antigravity 教師實戰推廣手冊｜朕 老師</title>
+  <link rel="icon" type="image/jpeg" href="./assets/avatar-icon.jpg" />
+  <link rel="apple-touch-icon" href="./assets/teacher-avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Inline Linear SVG Sprite (1.5px stroke) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ico-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="18" x2="20" y2="18" />
+      </symbol>
+      <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+      </symbol>
+      <symbol id="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+      </symbol>
+      <symbol id="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <line x1="12" y1="2" x2="12" y2="5" />
+        <line x1="12" y1="19" x2="12" y2="22" />
+        <line x1="4.93" y1="4.93" x2="7.05" y2="7.05" />
+        <line x1="16.95" y1="16.95" x2="19.07" y2="19.07" />
+        <line x1="2" y1="12" x2="5" y2="12" />
+        <line x1="19" y1="12" x2="22" y2="12" />
+        <line x1="4.93" y1="19.07" x2="7.05" y2="16.95" />
+        <line x1="16.95" y1="7.05" x2="19.07" y2="4.93" />
+      </symbol>
+      <symbol id="ico-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12" />
+        <polyline points="7 10 12 15 17 10" />
+        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+      </symbol>
+      <symbol id="ico-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+      </symbol>
+      <symbol id="ico-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="13 6 19 12 13 18" />
+      </symbol>
+      <symbol id="ico-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6" />
+      </symbol>
+      <symbol id="ico-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6" />
+      </symbol>
+      <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </symbol>
+      <symbol id="ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="ico-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="8" y1="13" x2="16" y2="13" />
+        <line x1="8" y1="17" x2="13" y2="17" />
+      </symbol>
+      <symbol id="ico-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16.5 9.4 7.55 4.24" />
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        <polyline points="3.29 7 12 12 20.71 7" />
+        <line x1="12" y1="22" x2="12" y2="12" />
+      </symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </symbol>
+      <symbol id="ico-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
+      </symbol>
+      <symbol id="ico-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2" width="12" height="20" rx="2" />
+        <line x1="12" y1="18" x2="12.01" y2="18" />
+      </symbol>
+      <symbol id="ico-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="6 3 20 12 6 21 6 3" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#mainContent">跳至主要內容</a>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Topbar -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <button type="button" class="btn btn-icon menu-toggle" id="menuToggle" aria-label="開啟目錄" aria-expanded="false" aria-controls="sidebar">
+        <svg class="ico" aria-hidden="true"><use href="#ico-menu" /></svg>
+      </button>
+      <img class="brand-avatar" src="./assets/avatar-icon.jpg" alt="朕 老師 Q 版頭像" width="42" height="42" />
+      <div class="brand-text">
+        <h1>
+          <span class="title-full">Google Antigravity 教師實戰推廣手冊</span>
+          <span class="title-short">Antigravity 教師手冊</span>
+        </h1>
+        <span class="brand-subtitle">朕 老師 實戰分享與教學技能庫</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-box" id="searchBox">
+        <label class="visually-hidden" for="globalSearch">搜尋章節、外掛連線或教學技能</label>
+        <button type="button" class="btn btn-icon search-expand-btn" id="searchExpandBtn" aria-label="開啟搜尋" aria-expanded="false" aria-controls="globalSearch">
+          <svg class="ico" aria-hidden="true"><use href="#ico-search" /></svg>
+        </button>
+        <span class="search-icon" aria-hidden="true">
+          <svg class="ico" aria-hidden="true"><use href="#ico-search" /></svg>
+        </span>
+        <input type="search" id="globalSearch" placeholder="搜尋章節或功能（如：作文、考卷）..." />
+        <button type="button" class="search-collapse-btn" id="searchCollapseBtn" aria-label="關閉搜尋">
+          <svg class="ico" aria-hidden="true"><use href="#ico-close" /></svg>
+        </button>
+      </div>
+      <button type="button" class="btn" id="themeToggle">
+        <svg class="ico" aria-hidden="true"><use href="#ico-moon" /></svg>
+        <span class="hide-on-mobile">護眼深色</span>
+      </button>
+      <a class="btn btn-secondary topbar-pdf-btn" href="./Antigravity教師實戰推廣手冊_朕老師.pdf" download>
+        <svg class="ico" aria-hidden="true"><use href="#ico-download" /></svg>
+        <span class="hide-on-mobile">下載 </span>PDF<span class="hide-on-mobile"> 手冊</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="手冊側邊欄">
+      <div class="sidebar-author-card">
+        <img class="sidebar-avatar" src="./assets/avatar-icon.jpg" alt="朕 老師 Q 版頭像" width="44" height="44" />
+        <div class="sidebar-author-info">
+          <strong>國小教師・朕 老師</strong>
+          <span>教學現場 AI 實戰推廣</span>
+        </div>
+      </div>
+      <div class="sidebar-section-title" id="sidebarTocHeading">手冊導覽目錄</div>
+      <nav aria-labelledby="sidebarTocHeading">
+        <ul class="sidebar-nav-list">
+          <li><a class="nav-link active" href="#overview"><span class="nav-num">總覽</span>手冊導讀與技能地圖</a></li>
+          <li><a class="nav-link" href="#ch1"><span class="nav-num">Ch 1</span>認識 Antigravity、初次設定與 Turbo</a></li>
+          <li><a class="nav-link" href="#ch2"><span class="nav-num">Ch 2</span>替 AI 接上 Padlet 與 Chrome</a></li>
+          <li><a class="nav-link" href="#ch3"><span class="nav-num">Ch 3</span>國語出題與作文診斷紅筆批改</a></li>
+          <li><a class="nav-link" href="#ch4"><span class="nav-num">Ch 4</span>說數學與上台發表影音批改</a></li>
+          <li><a class="nav-link" href="#ch5"><span class="nav-num">Ch 5</span>社會 4F 反思與題庫匯出</a></li>
+          <li><a class="nav-link" href="#ch6"><span class="nav-num">Ch 6</span>數學遊戲吧與開發提示詞攻略</a></li>
+          <li><a class="nav-link" href="#ch7"><span class="nav-num">Ch 7</span>導師輔導紀錄與系統同步</a></li>
+          <li><a class="nav-link" href="#ch8"><span class="nav-num">Ch 8</span>班級經營（存摺・點歌・作業盤點）</a></li>
+          <li><a class="nav-link" href="#ch9"><span class="nav-num">Ch 9</span>/swarm 4 人協作打造本網站</a></li>
+          <li><a class="nav-link" href="#ch10"><span class="nav-num">Ch 10</span>用對話聘請專屬角色與新增指令</a></li>
+          <li><a class="nav-link" href="#ch11"><span class="nav-num">Ch 11</span>技能複製、備份與資安守則</a></li>
+          <li><a class="nav-link" href="#conclusion"><span class="nav-num">結語</span>寫在最後的教學心聲</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-section-title">閱讀版型與設定</div>
+      <div class="sidebar-setting-box">
+        <button type="button" class="btn sidebar-layout-btn" id="sidebarLayoutToggle">
+          <svg class="ico" aria-hidden="true"><use href="#ico-smartphone" /></svg>
+          <span>切換為手機閱讀版編排</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section-title">教學安心提醒</div>
+      <div class="sidebar-note">
+        本手冊已移除作者的<strong>個人帳密、金鑰與學生隱私資料</strong>。一般老師只要把技能包拖進對話框就能安裝；想了解背後程式原理，可展開各章下方的紫色「⚙️ 進階程式原理」卡片。
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content -->
+    <main class="main" id="mainContent">
+      <div class="mobile-status-bar" id="mobileStatusBar">
+        <span class="mobile-mode-tag">📱 手機閱讀版</span>
+        <span>🕒 最後更新：<time datetime="2026-12-04T09:32+08:00">2026-12-04 09:32</time></span>
+      </div>
+
+      <div id="searchStatusBanner" class="search-banner">
+        <span id="searchStatusText" role="status"></span>
+        <button type="button" class="btn" id="clearSearchBtn">
+          <svg class="ico" aria-hidden="true"><use href="#ico-close" /></svg>
+          <span>清除搜尋返回單章閱讀</span>
+        </button>
+      </div>
+
+      <!-- Dedicated Search Results View (never reveals #overview Hero) -->
+      <section id="searchResultsView" class="search-results-view" aria-label="搜尋結果"></section>
+
+      <!-- Overview Page -->
+      <div class="page-view active-page" id="overview">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-top-row">
+          <div class="hero-tag">🏫 國小教學現場｜AI 實戰備課與行政推廣</div>
+          <div class="hero-updated"><span>🕒 最後更新：<time datetime="2026-12-04T09:32+08:00">2026-12-04 09:32</time>（持續更新）</span></div>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h2>從「問答聊天」進化為「會動手幫忙批改、出卷與填表的 AI 助教」</h2>
+            <p>
+              這份指南整理自 <strong>朕 老師</strong> 在國小教學與導師行政現場的真實使用經驗。從軟體安裝、接上 Padlet 與 Chrome 瀏覽器，到 <strong>13 套打磨完成的教學幫手</strong>，免寫程式、只要用講的就能直接帶回自己班級使用！
+            </p>
+            <div class="hero-meta">
+              <div class="hero-stat">🔌 4 大實用連線外掛（MCP）</div>
+              <div class="hero-stat">🎓 13 支教學幫手＋8 套數學遊戲</div>
+              <div class="hero-stat">🔒 個人帳密與學生隱私全面保護</div>
+            </div>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-hero-primary" id="heroStartBtn" data-goto-page="ch1">
+                <svg class="ico" aria-hidden="true"><use href="#ico-rocket" /></svg>
+                <span>新手 5 分鐘入門（第 1 章）</span>
+                <svg class="ico" aria-hidden="true"><use href="#ico-arrow-right" /></svg>
+              </button>
+              <a class="btn btn-hero-secondary" href="./Antigravity教師實戰推廣手冊_朕老師.pdf" download>
+                <svg class="ico" aria-hidden="true"><use href="#ico-download" /></svg>
+                <span>下載精裝推廣手冊 (PDF)</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual-pair">
+            <div class="hero-avatar-showcase">
+              <div class="hero-avatar-frame">
+                <img src="./assets/teacher-avatar.jpg" alt="朕 老師 Q 版跑者教師頭像" width="200" height="200" />
+              </div>
+              <div class="hero-avatar-caption">🖌️ <strong>國小教師・朕 老師</strong></div>
+            </div>
+            <aside class="memorial-scroll" aria-label="御筆前言奏摺">
+              <div class="memorial-inner">
+                <div class="memorial-heading"><span class="memorial-zou">奏</span><span>前言</span></div>
+                <p class="memorial-body"><span class="memorial-line memorial-line-1">聘一個老師的專業助理，</span><span class="memorial-line memorial-line-2">交代它，使命必達。</span></p>
+                <div class="memorial-seal" aria-hidden="true">朕</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overview Matrix -->
+      <section class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-kicker">QUICK MAP</span>
+          <h2>教師現場 13 套實戰技能總覽地圖</h2>
+          <p class="chapter-lead">您可以依授課領域或行政需求篩選，下載技能包（.zip）後直接拖進 Antigravity 對話框就能安裝，也不用自己背複雜語法。</p>
+
+          <ol class="onboarding-strip" aria-label="新手 3 步上手順序">
+            <li>
+              <button type="button" class="onboarding-step-link" data-goto-page="ch1">
+                <span class="step-num">1</span>
+                <span>第 1 章裝好 Antigravity</span>
+              </button>
+            </li>
+            <li class="onboarding-arrow" aria-hidden="true">→</li>
+            <li>
+              <button type="button" class="onboarding-step-link" data-goto-page="ch2">
+                <span class="step-num">2</span>
+                <span>第 2 章接上 Padlet / Chrome</span>
+              </button>
+            </li>
+            <li class="onboarding-arrow" aria-hidden="true">→</li>
+            <li class="onboarding-step-static">
+              <span class="step-num">3</span>
+              <span>從下方挑一套教學技能下載</span>
+            </li>
+          </ol>
+
+          <div class="chapter-actions">
+            <a class="btn btn-accent" href="./downloads/all-teacher-skills.zip" download>
+              <svg class="ico" aria-hidden="true"><use href="#ico-package" /></svg>
+              <span>一鍵下載全部 13 套教學技能合輯 (.zip)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="skillFilterBar" role="group" aria-label="技能教學分類篩選">
+          <button type="button" class="chip active" data-filter="all" aria-pressed="true">全部技能 (13)</button>
+          <button type="button" class="chip" data-filter="語文評量" aria-pressed="false"><span aria-hidden="true">📚</span> 語文評量 (4)</button>
+          <button type="button" class="chip" data-filter="影音批改" aria-pressed="false"><span aria-hidden="true">🎙️</span> 影音批改 (3)</button>
+          <button type="button" class="chip" data-filter="社會與題庫" aria-pressed="false"><span aria-hidden="true">🌏</span> 社會與題庫 (2)</button>
+          <button type="button" class="chip" data-filter="互動教具" aria-pressed="false"><span aria-hidden="true">🧪</span> 互動教具 (1)</button>
+          <button type="button" class="chip" data-filter="導師行政" aria-pressed="false"><span aria-hidden="true">📋</span> 導師行政 (2)</button>
+          <button type="button" class="chip" data-filter="系統與分享" aria-pressed="false"><span aria-hidden="true">🛡️</span> 系統與分享 (1)</button>
+        </div>
+
+        <div class="table-wrap overview-matrix-wrap" tabindex="0" role="region" aria-labelledby="skillMatrixCaption">
+          <table>
+            <caption id="skillMatrixCaption" class="visually-hidden">教師現場 13 套實戰技能總覽對照表</caption>
+            <thead>
+              <tr>
+                <th scope="col">技能名稱與教學效益</th>
+                <th scope="col">教學分類</th>
+                <th scope="col">對 AI 說什麼就能啟動</th>
+                <th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody id="skillMatrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+      </div>
+
+      <!-- Chapter 1 -->
+      <section class="chapter page-view" id="ch1">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 01</span>
+          <h2>第 1 章｜認識 Antigravity、初次設定與 Turbo 模式攻略</h2>
+          <p class="chapter-lead">五分鐘看懂 Antigravity 跟一般網頁版 AI 的差異，完成第一次啟動設定，並學會開啟 Turbo 模式省去重複點選確認。</p>
+        </div>
+
+        <h3>1.1 為什麼老師需要 Google Antigravity？</h3>
+        <p>網頁版聊天 AI 只能「給你文字建議」，老師還是得自己開 Word 調格式、一支一支下載學生影片、逐筆把評語貼回 Padlet 或校務系統。<strong>Google Antigravity</strong> 則是<strong>「會自己動手幫老師做事的 AI 助教」</strong>：它不只會回答問題，更能讀懂老師交代的教學標準，並親自接上 Padlet、Chrome、雲端硬碟與 Word 幫您做完排版、轉檔與批次登錄！</p>
+
+        <div class="diagram-box">
+          <svg width="780" height="165" viewBox="0 0 780 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Antigravity 教師工作流架構圖">
+            <rect x="10" y="38" width="160" height="86" rx="12" fill="var(--svg-gold-bg)" stroke="var(--svg-gold-stroke)" stroke-width="2"/>
+            <text x="90" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="var(--svg-gold-text)">👩‍🏫 老師一句話指令</text>
+            <text x="90" y="96" text-anchor="middle" font-size="12" fill="var(--svg-text-muted)">貼照片 / 給網址 / 說需求</text>
+
+            <line x1="170" y1="81" x2="215" y2="81" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-ch1)"/>
+
+            <rect x="218" y="25" width="180" height="112" rx="14" fill="var(--svg-hub-bg)"/>
+            <text x="308" y="64" text-anchor="middle" font-size="16" font-weight="800" fill="var(--svg-hub-text)">🧠 Antigravity</text>
+            <text x="308" y="88" text-anchor="middle" font-size="12" fill="var(--svg-hub-sub)">理解意圖 × 規劃步驟</text>
+            <text x="308" y="108" text-anchor="middle" font-size="12" fill="var(--svg-hub-sub)">多模態看圖聽影判讀</text>
+
+            <line x1="398" y1="58" x2="450" y2="45" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-ch1)"/>
+            <line x1="398" y1="104" x2="450" y2="117" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#arrow-ch1)"/>
+
+            <rect x="454" y="10" width="310" height="62" rx="12" fill="var(--svg-primary-bg)" stroke="var(--svg-primary-stroke)" stroke-width="2"/>
+            <text x="609" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="var(--svg-primary-text)">📘 Skills（專屬教學 SOP）</text>
+            <text x="609" y="56" text-anchor="middle" font-size="12" fill="var(--svg-text)">國語考卷規格 / 4F 規準 / 說數學防誤發</text>
+
+            <rect x="454" y="88" width="310" height="62" rx="12" fill="var(--svg-accent-bg)" stroke="var(--svg-accent-stroke)" stroke-width="2"/>
+            <text x="609" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="var(--svg-accent-text)">🔌 MCP &amp; Plugins（外接雙手）</text>
+            <text x="609" y="134" text-anchor="middle" font-size="12" fill="var(--svg-text)">Padlet / Chrome 瀏覽器 / Google 雲端 / Word</text>
+
+            <defs>
+              <marker id="arrow-ch1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="var(--primary)"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+
+        <h3>1.2 零基礎安裝與「第一次開啟」完整設定指南</h3>
+        <p>一般國小老師只需下載「<strong>🖥️ Antigravity 2.0 桌面版</strong>」（操作方式就像開 LINE 一樣有左邊列表、右邊聊天框），照下面 4 步驟就能啟動：</p>
+        <ol>
+          <li><strong>下載並登入 Google 帳號</strong>：前往 Google Antigravity 官方網站（<code class="inline">https://antigravity.google</code>）下載 Windows 或 Mac 安裝檔，裝好後用您的 Google 帳號登入（若學校帳號有限制，建議優先用個人 Gmail）。</li>
+          <li><strong>選一個專屬「教學資料夾」當工作基地</strong>：打開 Antigravity 後，先點左側欄 <strong>Projects / Open Folder</strong>，指定或新建一個平常放教材的資料夾（例如在 D 槽開一個「教學AI工作區」）。</li>
+          <li><strong>第一次開張！測試一句話讓它動起來</strong>：在對話框輸入：「<em>請幫我在這個工作區裡開一個『六上期中備課』資料夾，並順便檢查我這台電腦有沒有安裝 Python 和 Node.js；如果缺少的話，請一步一步帶我裝好或幫我自動安裝！</em>」</li>
+          <li><strong>選擇合適的模型與節奏</strong>：對話框下方可選 AI 模型（推薦搭配 Gemini Pro 系列）與思考模式——重要考卷想先看規劃再做可選「先規劃（Planning）」，一般小事選「快速處理（Fast）」即可。</li>
+        </ol>
+
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：Antigravity 三種版本介面（桌面版 / IDE / CLI）與底層執行環境</summary>
+          <div class="tech-note-body">
+            <p>若您有程式開發或系統維運經驗，Antigravity 另提供以下介面與本機執行環境需求：</p>
+            <ul>
+              <li><strong>🖥️ Antigravity 2.0 桌面版</strong>：獨立桌面應用，整合對話、Workspace 專案、Skills 與 MCP 管理。</li>
+              <li><strong>💻 Antigravity IDE</strong>：AI 原生程式碼編輯器（類似 VS Code），適合直接檢視／修改 HTML 教具或 Python 腳本。</li>
+              <li><strong>⌨️ Antigravity CLI（<code class="inline">agy</code>）</strong>：輕量終端機介面，執行 <code class="inline">agy</code> 指令即可啟動對話或排程自動化。</li>
+              <li><strong>建議底層環境</strong>：安裝 <strong>Python 3.10+</strong> 與 <strong>Node.js 18+</strong>（第 2 章 MCP CLI 外掛與第 3 章紅筆批改／Word COM 轉檔腳本皆依賴這兩個 Runtime）。</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="callout video">
+          <span class="callout-title">🎬 新手跟著影片一步步設定：Antigravity 初次使用與設定教學</span>
+          第一次開啟不知從哪裡點選嗎？歡迎直接觀看下方的操作教學影片，畫面與步驟都示範得很清楚，老師可以邊看邊跟著設定：
+          <div class="callout-actions">
+            <a class="btn btn-youtube" href="https://youtu.be/LyiiMVZE7uM?si=lvAROrnxT8u03DsU" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true"><use href="#ico-play" /></svg>
+              <span>前往 YouTube 觀看設定教學影片</span>
+            </a>
+            <code class="inline url-chip">https://youtu.be/LyiiMVZE7uM?si=lvAROrnxT8u03DsU</code>
+          </div>
+        </div>
+
+        <h3>1.3 覺得一直跳確認視窗很煩？選用「自動放行（Turbo 模式）」省時攻略</h3>
+        <p><strong>💡 新手選用小提醒</strong>：剛裝好時，Antigravity 為了保護電腦安全，只要想幫您轉檔或批次處理 26 篇作文，就會跳出一個英文小框問「要不要允許執行？」。剛入門時慢慢按允許沒關係；等您用順手、覺得一直按很累，照著下面打開「<strong>自動放行（Turbo）</strong>」，AI 就能一次幫您忙到好！</p>
+        <div class="grid-2">
+          <div class="info-card">
+            <h4>⚡ 切換為自動放行（Turbo）3 步驟</h4>
+            <ol class="card-list">
+              <li>點右上角或左下角的 <strong>齒輪 ⚙️ 設定（Settings）</strong>，進入「助理設定（Agent Settings）」，或在對話輸入框旁的權限小選單切換。</li>
+              <li>把「執行前每次詢問（<em>Request Review</em>）」改成 <strong>Turbo（永遠自動執行 / <em>Always Proceed</em>）</strong>。</li>
+              <li>如果找不到這幾個字也不用慌，<strong>直接截一張設定畫面貼進對話框問 AI：「幫我指一下哪個按鈕可以改成自動放行？」</strong>就搞定！</li>
+            </ol>
+          </div>
+          <div class="info-card">
+            <h4>🛡️ 開啟自動放行安全嗎？雙重防護讓您放心</h4>
+            <ul class="card-list">
+              <li><strong>不會亂發給學生</strong>：本手冊所有牽涉「發 Padlet 評語」或「寫入輔導系統」的功能，都鎖定一定要產出審核表給<strong>老師看過點頭才准送出</strong>。</li>
+              <li><strong>不碰危險系統操作</strong>：系統內建安全黑名單，自動阻擋會大量刪除或破壞電腦系統的危險動作。</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：Turbo 權限欄位原文、Non-Workspace 存取與 Deny List 安全機制</summary>
+          <div class="tech-note-body">
+            <ul>
+              <li><strong>Settings 對應選項</strong>：於 <code class="inline">Ctrl + ,</code>（Mac <code class="inline">Cmd + ,</code>）開啟設定 → <em>Agent Settings</em> → 找到 <strong>Terminal Command Auto Execution</strong> 或 <strong>Review Policy / Permission Preset</strong>，由 <code class="inline">Request Review</code> / <code class="inline">Auto</code> 改為 <code class="inline">Turbo</code>（或 <code class="inline">Always Proceed</code>）。</li>
+              <li><strong>工作區外讀檔</strong>：若學生 PDF 常存於桌面或下載資料夾，可將 <strong>Non-Workspace File Access</strong> 設為依需求放行。</li>
+              <li><strong>指令黑名單（Deny List）</strong>：維持預設禁止清單（如 <code class="inline">rm -rf</code>、磁碟格式化等破壞性 Shell 指令），可兼顧自動化速度與本機安全；對學生／校務系統之寫入則由 <code class="inline">SKILL.md</code> 確認閘門把關。</li>
+            </ul>
+          </div>
+        </details>
+
+        <h3>1.4 介面繁體中文化方式（臺灣用語修復版）</h3>
+        <div class="callout accent">
+          <span class="callout-title">🇹🇼 擔心全英文介面不好上手？推薦套用「Antigravity 2.29+ 繁體中文化修復版」</span>
+          由臺灣嘉義國中 <strong>奕鈞老師（IJUN AI 奕鈞老師數位教學備課室）</strong> 整理分享，涵蓋超過 1,000 筆符合臺灣教育與日常慣用語的深度介面翻譯（含主介面、設定、Agent 面板與 MCP 選單），並修復部分系統容易發生的強制閃退問題，同時支援 Windows 與 macOS：
+          <div class="callout-actions">
+            <a class="btn btn-accent" href="https://share.google/3Vk4xsE6VyfaxJSmb" target="_blank" rel="noopener noreferrer">🇹🇼 Antigravity 2.29+ 繁體中文化修復版（臺灣用語）完整介紹與安裝教學｜奕鈞老師 ↗</a>
+            <code class="inline url-chip">https://share.google/3Vk4xsE6VyfaxJSmb</code>
+          </div>
+        </div>
+
+        <h3>1.5 三個馬上變高手的日常介面小技巧</h3>
+        <ul>
+          <li><strong>用自然中文就能叫它做事（也支援 <code class="inline">/</code> 快速選單）</strong>：平常用講的（例如「幫我出國語小考」）AI 就聽得懂；按一下 <code class="inline">/</code> 則能叫出所有已安裝好的教學幫手快速清單。</li>
+          <li><strong>檔案、照片直接拖進對話框</strong>：把國語課本照片、學生手寫作文 PDF、下載的技能 <code class="inline">.zip</code> 或「說數學」影片直接拖進來，AI 馬上就能讀懂處理。</li>
+          <li><strong>用 <code class="inline">@</code> 點名特定檔案</strong>：輸入 <code class="inline">@</code> 就能在資料夾清單點選指定的 Word、PDF 或題庫筆記檔，不怕 AI 看錯份文件。</li>
+        </ul>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter page-view" id="ch2">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 02</span>
+          <h2>第 2 章｜替 AI 接上常用工具：Padlet、Chrome 與雲端外掛（用講的就能設好）</h2>
+          <p class="chapter-lead">軟體裡常看到的「MCP 外掛」，其實就像幫手機裝的「轉接頭」——負責讓 Antigravity 連上老師天天在用的 Padlet 看板、桌面 Chrome 瀏覽器與 Google 雲端硬碟。</p>
+        </div>
+
+        <h3>2.1 老師最常用的 5 種連線小幫手（MCP / 外掛一覽）</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mcpTableCaption">
+          <table>
+            <caption id="mcpTableCaption" class="visually-hidden">常用連線外掛與教學功能一覽表</caption>
+            <thead>
+              <tr>
+                <th scope="col">連線外掛名稱</th>
+                <th scope="col">在教學現場幫老師做什麼？</th>
+                <th scope="col">需要準備什麼？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Padlet 看板連線</strong></td>
+                <td>自動建立座號分欄看板、批量下載學生作業影片、看過審核後批次發布評語。</td>
+                <td>先在 Padlet 帳號設定複製一串個人專屬金鑰</td>
+              </tr>
+              <tr>
+                <td><strong>Chrome 瀏覽器連線</strong></td>
+                <td>直接讀取老師自己在 Chrome 登入的命題大師題庫或同步臺南輔導系統（免記密碼）。</td>
+                <td>不用金鑰（在 Chrome 點一個開關即可）</td>
+              </tr>
+              <tr>
+                <td><strong>NotebookLM 筆記連線</strong></td>
+                <td>直接查詢老師整理在 NotebookLM 裡的研習簡報、課程計畫與共備筆記。</td>
+                <td>依螢幕提示點一下 Google 帳號驗證</td>
+              </tr>
+              <tr>
+                <td><strong>Google 雲端文書外掛</strong></td>
+                <td>直接在對話中建立或整理 Google 文件、試算表、簡報、行事曆與雲端硬碟。</td>
+                <td>在 Antigravity 外掛商店登入 Google 授權</td>
+              </tr>
+              <tr>
+                <td><strong>Canva 與網頁發布外掛</strong></td>
+                <td>協助檢視海報／簡報文案，或把做好的數學遊戲網頁一鍵推上網路讓學生掃碼。</td>
+                <td>依需求於外掛區授權連結帳號</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2 免碰設定檔！直接複製這段話請 Antigravity 幫您連線（最推薦）</h3>
+        <p><strong>不用自己開什麼 JSON 設定檔、也不用找系統隱藏資料夾！</strong>把底下這段話複製貼進 Antigravity 對話框，您的 Padlet 金鑰貼在指定位置送出，AI 就會自己查好電腦路徑並把設定寫好：</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 一鍵請 AI 幫您設定 Padlet 與 Chrome 連線（貼進 Antigravity 即可）</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製對話</span>
+            </button>
+          </div>
+          <pre>請幫我在這台電腦設定好以下 3 項外掛連線功能，請你直接幫我寫進設定檔並測試有沒有連通，不要讓我自己改程式碼：
+1. Padlet 看板連線：這是我的個人 Padlet 金鑰：「&lt;請在這裡貼上您的 Padlet 金鑰，若還沒申請請先跳過&gt;」。
+2. Chrome 瀏覽器連線：請幫我設定好自動連線桌面版 Chrome，並幫我在電腦桌面做一個「一鍵開啟協作 Chrome」的捷徑；再一步一步告訴我 Chrome 畫面要勾哪裡。
+3. NotebookLM 筆記連線：請幫我檢查電腦有沒有裝好需要的小工具並一併接上，設好後跟我回報結果！</pre>
+        </div>
+
+        <h3>2.3 老師親自登入 Chrome，AI 絕對不碰帳密（校務資安最安心）</h3>
+        <p>使用命題大師或校務輔導系統時，所有需要輸入學校帳號、OpenID 與圖形驗證碼的畫面，<strong>全部都由老師本人自己在桌面版 Chrome 登入完成</strong>；AI 只是透過您剛剛設好的 Chrome 連線，看到已登入的分頁幫忙抓題目或填資料，完全不會儲存、也不可能外洩您的密碼！</p>
+
+        <div class="callout danger">
+          <span class="callout-title">🔐 分享給同事前最重要的安全原則</span>
+          電腦裡存了您個人 Padlet 與 Gemini 金鑰的設定檔，千萬不能直接複製傳給別人！若想分享給校內同事，只須傳給他<strong>這個推廣網站</strong>（或單純的技能 <code class="inline">.zip</code> 包），再請同事於自己的電腦照上面對話貼上他自己的金鑰即可。
+        </div>
+
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：mcp_config.json 原始設定架構與 Chrome 偵錯埠手動設定法</summary>
+          <div class="tech-note-body">
+            <p>給習慣手動調整或資訊組長參考：Antigravity 背後是將 MCP 伺服器寫入 <code class="inline">%USERPROFILE%\.gemini\config\mcp_config.json</code>（與專案環境變數 <code class="inline">.env</code> 中的 <code class="inline">GEMINI_API_KEY</code>）：</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>mcp_config.json（安全去敏範本）</span>
+                <button type="button" class="copy-btn" data-copy-code>
+                  <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+                  <span>複製設定檔</span>
+                </button>
+              </div>
+              <pre>{
+  "mcpServers": {
+    "padlet": {
+      "command": "npx.cmd",
+      "args": ["-y", "padlet-mcp@latest"],
+      "env": {
+        "PADLET_API_KEY": "&lt;請填入您自己的_PADLET_API_KEY&gt;"
+      }
+    },
+    "chrome-devtools": {
+      "command": "npx.cmd",
+      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
+    },
+    "notebooklm": {
+      "command": "&lt;您的PythonScripts路徑&gt;\\notebooklm-mcp.exe",
+      "args": []
+    }
+  }
+}</pre>
+            </div>
+            <ul>
+              <li><strong>Chrome 遠端偵錯手動開啟</strong>：於桌面 Chrome 網址列開啟 <code class="inline">chrome://inspect/#remote-debugging</code>，勾選 <strong>Enable remote debugging</strong>，或以偵錯埠 <code class="inline">--remote-debugging-port=9222</code> 建立啟動捷徑。</li>
+              <li><strong>內建 Plugins</strong>：Google Workspace（<code class="inline">gdocs</code> / <code class="inline">gsheets</code> / <code class="inline">gslides</code> / <code class="inline">gdrive</code> / <code class="inline">gcalendar</code> / <code class="inline">gmail</code>）與 <code class="inline">canva</code> / <code class="inline">netlify</code> / <code class="inline">vercel</code> / <code class="inline">firebase</code> 可直接於 Plugins 面板一鍵 OAuth 登入。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter page-view" id="ch3">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 03</span>
+          <h2>第 3 章｜教學實戰（一）：國語出題、作文診斷／紅筆批改與發布</h2>
+          <p class="chapter-lead">把直書考卷排版交給自動化引擎，更將班級作文打磨成「先定寫作目的 → 審閱診斷報告書 → 依報告書大字紅筆批改 → Padlet 發布」的四步精準人機協作管線。</p>
+        </div>
+        <p>在國小國語科教學中，朕 老師將原本最耗時的考卷排版與 26 篇手寫作文批改，整合成四支互相銜接的標準化技能：不僅自動完成考卷直書與田字格排版，更確保 AI 在作文批改上<strong>絕不自作主張亂評分</strong>——一定要由老師先設定「會考六級分＋單篇寫作目的」，產出診斷報告書給老師看過定案後，才動用大字版紅筆套印原卷並發布至 Padlet。</p>
+
+        <div class="diagram-box diagram-flow-wrap">
+          <div class="flow-diagram" role="list" aria-label="作文診斷與紅筆批改人機協作流程圖">
+            <div class="flow-step is-info" role="listitem">
+              <div class="flow-title">1. 師定標準與目的</div>
+              <div class="flow-desc">會考六級分＋該次寫作目的</div>
+              <div class="flow-sub">輸入手寫作文掃描 PDF</div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-step is-gold" role="listitem">
+              <div class="flow-title">2. 診斷書＋師審定案</div>
+              <div class="flow-desc">產出逐字稿 / 評析 / 升級範文</div>
+              <div class="flow-sub">暫停等待老師看過定案</div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-step is-accent" role="listitem">
+              <div class="flow-title">3. 依報告書紅筆批改</div>
+              <div class="flow-desc">大字標楷套印原卷＋白底框</div>
+              <div class="flow-sub">網格定位與轉圖雙驗收</div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-step is-primary" role="listitem">
+              <div class="flow-title">4. Padlet 分欄發布</div>
+              <div class="flow-desc">01～26 座號一次收齊</div>
+              <div class="flow-sub">原稿＋診斷書＋紅筆卷</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout accent">
+          <span class="callout-title">✒️ 實戰案例：607 班「校慶徵文（26 篇原創寓言）」全自動診斷與紅筆原卷批改</span>
+          針對全班 26 篇手寫原稿 PDF，朕 老師先設定「會考六級分規準＋必須原創寓言、不得沿用舊作情節」的寫作目的，由「會考六級分作文診斷報告書」技能批次產出 26 份本機 A4 Word 診斷報告書與六級分升級範文彙編，經老師審閱定案後，再啟動「原卷紅筆大字批改」依報告書產出<strong>大字清晰版紅筆批改 PDF</strong>（滿頁自動附空白末頁放置綜合診斷框，並逐頁轉圖確認紅圈完全對位不壓字），最後讓 Padlet 每個座號欄位都同時擁有「原稿掃描、寫作診斷報告書、紅筆原卷批改」三份完整檔案，學生與家長在手機上點開即可直接線上翻閱學習！
+        </div>
+
+        <div class="callout info">
+          <span class="callout-title">📦 作文批改三合一完整包（下載後直接拖進對話框，叫 AI 幫您裝就好！）</span>
+          下載下方的壓縮包後<strong>不用自己找隱藏資料夾、也不用敲指令</strong>！只要直接把 <code class="inline">.zip</code> 拖進 Antigravity 對話框說：「<strong>請幫我安裝這套作文批改工具，並順便把需要用到的電腦環境一次幫我裝好</strong>」就能開始用了！
+          <div class="callout-actions">
+            <a class="btn btn-primary" href="./downloads/essay-skills-bundle-3in1.zip" download>
+              <svg class="ico" aria-hidden="true"><use href="#ico-download" /></svg>
+              <span>一次打包下載全部 3 個作文工具 (ZIP)</span>
+            </a>
+            <a class="btn" href="./downloads/essay-diagnostic-report.zip" download>1️⃣ 下載：會考六級分診斷報告書 (.zip)</a>
+            <a class="btn" href="./downloads/red-pen-essay-review.zip" download>2️⃣ 下載：原卷紅筆大字批改 (.zip)</a>
+            <a class="btn" href="./downloads/padlet-composition-publisher.zip" download>3️⃣ 下載：Padlet 作文分欄發布 (.zip)</a>
+          </div>
+        </div>
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：手動放置路徑與 Python .venv / Word COM 環境相依說明</summary>
+          <div class="tech-note-body">
+            <ul>
+              <li><strong>手動放置目錄</strong>：解壓縮進 <code class="inline">%USERPROFILE%\.gemini\config\skills\</code> 並重啟 Antigravity 即可於 <code class="inline">/</code> 選單載入各支 <code class="inline">SKILL.md</code>。</li>
+              <li><strong>紅筆套印套件（<code class="inline">red-pen-essay-review</code>）</strong>：需於該技能目錄建立虛擬環境 <code class="inline">python -m venv .venv</code> 並安裝 <code class="inline">pip install -r requirements.txt</code>（含 PyMuPDF / Pillow 網格定位與標楷體字型渲染腳本）。</li>
+              <li><strong>Padlet 發布引擎（<code class="inline">padlet-composition-publisher</code>）</strong>：依賴 Windows 本機 <strong>Microsoft Word COM 元件</strong>無損轉檔 PDF、Node.js 18+ 及個人 <code class="inline">PADLET_API_KEY</code>，並以 <code class="inline">upload_cache.json</code> 控制斷點續傳。</li>
+            </ul>
+          </div>
+        </details>
+        <div data-skill-chapter="ch3"></div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="chapter page-view" id="ch4">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 04</span>
+          <h2>第 4 章｜教學實戰（二）：數學解題與上台發表的「看圖聽音批改」流程</h2>
+          <p class="chapter-lead">結合 Padlet 看板與同時看得懂螢幕算式、又聽得懂學生說話的 AI，並加上「一定要老師點頭確認過才傳給學生」的安全防線。</p>
+        </div>
+
+        <div class="diagram-box diagram-flow-wrap">
+          <div class="flow-diagram" role="list" aria-label="影音批改人機共審流程圖">
+            <div class="flow-step is-info" role="listitem">
+              <div class="flow-title">1. 下載 Padlet</div>
+              <div class="flow-desc">.mov / .mp4 學生影片</div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-step is-info" role="listitem">
+              <div class="flow-title">2. 看圖聽音 AI 診斷</div>
+              <div class="flow-desc">時間軸逐字稿＋規準判讀</div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-step is-gold" role="listitem">
+              <div class="flow-title">3. 教師審核把關</div>
+              <div class="flow-desc">HTML 審核表 / Word 總表</div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-step is-primary" role="listitem">
+              <div class="flow-title">4. 一鍵批次留言</div>
+              <div class="flow-desc">老師核可後安全回填 Padlet</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout accent">
+          <span class="callout-title">🎯 實戰經驗關鍵提醒：為什麼要設定「無聲重錄」與「可聽度門檻」？</span>
+          AI 的耳朵太靈敏，有時候學生在台下根本聽不到的「蚊子音」，AI 也會自動降噪聽出來給高分！朕 老師在設計這兩支教學幫手時，特別寫死了兩條教育紅線：<strong>說數學沒錄到聲音直接 1 顆星重錄；上台發表台下聽不清就壓低總分天花板</strong>，絕不會亂打同情高分。
+        </div>
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：多模態影音批次 API 與本機備援雙軌機制</summary>
+          <div class="tech-note-body">
+            <p>大量影片會先透過 <code class="inline">padlet-video-downloader</code> 批次抓取 <code class="inline">.mov / .mp4 / .webm</code> 後呼叫 Gemini 多模態 API 產出含時間軸逐字稿、互動式 HTML 審核表與 A4 橫向 <code class="inline">.docx</code> 總表；若夜間 API 額度滿或零星補交，可直接切換為 Antigravity 對話讀檔逐支診斷，確認後方透過 Padlet <code class="inline">create_comment</code> 回填。</p>
+          </div>
+        </details>
+        <div data-skill-chapter="ch4"></div>
+      </section>
+
+      <!-- Chapter 5 -->
+      <section class="chapter page-view" id="ch5">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 05</span>
+          <h2>第 5 章｜教學實戰（三）：社會科 4F 反思與題庫匯出（審題／AI 出題資料庫）</h2>
+          <p class="chapter-lead">讓 AI 成為精準抓出學習盲點的社會科助教，並透過 Chrome 自動匯出官方題庫，打造專屬自己的「審題與 AI 智慧出題資料庫」。</p>
+        </div>
+
+        <div class="callout accent">
+          <span class="callout-title">🧠 朕 老師實戰關鍵心法：把網頁題庫變成「AI 審題與出題資料庫」</span>
+          只要先請 Antigravity 從您在 Chrome 登入好的翰林雲端命題大師，按題型把題目匯出成<strong>AI 最容易讀懂的純文字題庫筆記</strong>，這些筆記馬上就能變身您自己的「專屬命題資料庫」：
+          <ul class="callout-list">
+            <li><strong>🔍 輔助段考審題健檢</strong>：把出好的考卷丟給 AI，請它對照剛匯出的題庫檢查「有沒有跟舊題撞題」、「單元分數配重平均嗎」、「選項設計有沒有爭議」。</li>
+            <li><strong>✍️ 精準 AI 變體出題</strong>：不用記精確檔名，只要對它說「讀取我剛匯出的六年級社會題庫資料夾」，請它照課本深度與語氣改編素養題組或補救教學練習卷！</li>
+          </ul>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 匯出題庫後對 AI 下指令：審題 &amp; 智慧出題口語示範</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製對話</span>
+            </button>
+          </div>
+          <pre>請讀取我剛剛匯出的六年級社會題庫資料夾：
+1.【幫我審題】比對我附上的這次期中考初稿，檢查哪些題目考點重複、語意不夠清楚，或四個選項中有沒有太容易用猜的選項。
+2.【幫我出新題】針對「能源發電困境」與「深偽詐騙」兩個概念，參考題庫難度與語氣，幫我新編 5 題貼近學生生活經驗的素養選擇題並附上解析。</pre>
+        </div>
+
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：Chrome DevTools MCP 分頁匯出與 Markdown (.md) 資料庫結構</summary>
+          <div class="tech-note-body">
+            <p>背後透過 <code class="inline">chrome-devtools-mcp --autoConnect</code> 與教師已登入之 Chrome 會話通訊，依 <code class="inline">itemId</code> 去重並輸出分類好的 <code class="inline">.md</code> 檔案（如 <code class="inline">00_題庫總覽.md</code>、<code class="inline">選擇題.md</code>），教師亦可使用 <code class="inline">@</code> 點名精確檔案提升比對準確度。</p>
+          </div>
+        </details>
+
+        <div data-skill-chapter="ch5"></div>
+      </section>
+
+      <!-- Chapter 6 -->
+      <section class="chapter page-view" id="ch6">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 06</span>
+          <h2>第 6 章｜教學實戰（四）：互動教具、「數學遊戲吧」與開發提示詞全攻略</h2>
+          <p class="chapter-lead">不用買商業軟體、免除教室斷網焦慮！看朕 老師如何用 Antigravity 打造 8 套涵蓋低中高年級的離線互動數學遊戲，並直接帶走可複製的「開發提示詞（Prompt）公式」。</p>
+        </div>
+
+        <h3>6.1 朕 老師實戰開發：《朕的數學遊戲吧》八大線上互動遊戲</h3>
+        <p>所有遊戲都是<strong>「單一個網頁檔案就能玩」</strong>（音效也直接由網頁自動發出，不用另外附 MP3、不用買軟體也不用帳號），存進隨身碟在沒有網路的教室也能直接開，還能接上 Google 試算表全班英雄榜！歡迎點開試玩或分享給班上孩子：</p>
+        <p><a class="btn btn-primary" href="https://ted710317-cloud.github.io/-One/math.html" target="_blank" rel="noopener">👑 開啟「朕的數學遊戲吧」完整大廳 ↗</a></p>
+
+        <div class="math-game-grid">
+          <div class="math-game-card">
+            <div>
+              <span class="badge blue">高年級｜質因數分解</span>
+              <h4>🚀 因數保衛戰</h4>
+              <p>發射質數砲彈（2, 3, 5, 7...）進行短除法分解複合數母艦；誤射不可整除會彈刀並即時提醒，支援雙人連線對戰與 Google 試算表全班英雄榜。</p>
+            </div>
+            <div><a class="btn" href="https://ted710317-cloud.github.io/-One/factor/" target="_blank" rel="noopener">立即試玩 ↗</a></div>
+          </div>
+
+          <div class="math-game-card">
+            <div>
+              <span class="badge blue">中高年級｜因數與整除</span>
+              <h4>🐉 貪吃因數龍</h4>
+              <p>操控神龍吞食正確因數！頂部展示櫃激勵「一個都不漏找」、誤吃非因數顯示餘數診斷、質數雙倍暴擊與四階神龍進化，支援平板滑動與虛擬十字鍵。</p>
+            </div>
+            <div><a class="btn" href="https://ted710317-cloud.github.io/-One/factor-dragon/" target="_blank" rel="noopener">立即試玩 ↗</a></div>
+          </div>
+
+          <div class="math-game-card">
+            <div>
+              <span class="badge blue">中年級｜乘除逆運算</span>
+              <h4>💥 九九乘法表保衛戰</h4>
+              <p>同時訓練正向乘積與反向填空（<code class="inline">a × [ ] = c</code>），可自選 1～9 魔王段特訓，並依反應秒數產出「神速／熟練／建議加強」學習診斷履歷。</p>
+            </div>
+            <div><a class="btn" href="https://ted710317-cloud.github.io/-One/multiplication/" target="_blank" rel="noopener">立即試玩 ↗</a></div>
+          </div>
+
+          <div class="math-game-card">
+            <div>
+              <span class="badge blue">低年級｜九九乘法</span>
+              <h4>🍭 糖果雨消消樂</h4>
+              <p>三消連鎖玩法＋「保證盤面必有解」演算法，內建具象化點子陣列提示與平板 Q 萌大尺寸果凍數字鍵盤，建立低年級乘法直覺。</p>
+            </div>
+            <div><a class="btn" href="https://ted710317-cloud.github.io/-One/candy-multiplier/" target="_blank" rel="noopener">立即試玩 ↗</a></div>
+          </div>
+
+          <div class="math-game-card">
+            <div>
+              <span class="badge">高年級｜幾何實驗室</span>
+              <h4>⭕ 圓周率密碼實驗室</h4>
+              <p>六組生活實物探究！用「雙擋板夾圓」量直徑、滾動圓輪攤平圓周長、直徑尺排排看，讓學生親眼驗證圓周率常數約為 3.14。</p>
+            </div>
+            <div><a class="btn" href="https://ted710317-cloud.github.io/-One/pi-discovery/" target="_blank" rel="noopener">立即試玩 ↗</a></div>
+          </div>
+
+          <div class="math-game-card">
+            <div>
+              <span class="badge">高年級｜公式推導</span>
+              <h4>📐 圓面積公式推導實驗室</h4>
+              <p>把圓等分成細小扇形，動畫重組為長方形或等腰三角形！透過化曲為直與約分消去，直觀證明「半徑 × 半徑 × 3.14」。</p>
+            </div>
+            <div><a class="btn" href="https://ted710317-cloud.github.io/-One/circle-area/" target="_blank" rel="noopener">立即試玩 ↗</a></div>
+          </div>
+
+          <div class="math-game-card">
+            <div>
+              <span class="badge">高年級｜素養闖關</span>
+              <h4>🎯 圓面積大師探究實驗室</h4>
+              <p>結合長方形與金字塔三角形雙法對照、12 吋披薩大對決／灑水器生活情境模擬，以及 4 關階梯素養挑戰與教師板書詳解。</p>
+            </div>
+            <div><a class="btn" href="https://ted710317-cloud.github.io/-One/circle-area-lab/" target="_blank" rel="noopener">立即試玩 ↗</a></div>
+          </div>
+
+          <div class="math-game-card">
+            <div>
+              <span class="badge">康軒六上｜速率單元</span>
+              <h4>🏃 認識速率互動實驗室</h4>
+              <p>對接康軒六上第 8 單元：短跑快慢比較、四車每小時平分刀（距離÷時間）、火車正比倍數表格與大換小單位換算階梯。</p>
+            </div>
+            <div><a class="btn" href="https://ted710317-cloud.github.io/-One/speed-lab/" target="_blank" rel="noopener">立即試玩 ↗</a></div>
+          </div>
+        </div>
+
+        <h3>6.2 給同事的《數學遊戲開發提示詞（Prompt）》黃金五要素</h3>
+        <p>為什麼同樣請 AI 寫遊戲，有些做出來只是陽春問答，朕 老師做出來的卻像商業級教材？關鍵在於下指令時同時寫清楚這 <strong>5 個維度</strong>：</p>
+        <ol>
+          <li><strong>① 年級、課綱與核心迷思概念</strong>：講明要解決哪個單元（例：反向乘除填空、質因數分解、不遺漏成對找因數）。</li>
+          <li><strong>② 具體遊戲機制＋防挫折設計</strong>：套用學生熟悉的玩法（塔防、貪吃蛇、消消樂），並加入「必有解保證」或「無壓力自由練習模式」。</li>
+          <li><strong>③ 錯題即時教育診斷反饋</strong>：答錯不能只扣分！要像老師在旁邊提醒一樣跳出算理提示（例：<code class="inline">24 ÷ 5 = 4 餘 4，不能整除！</code>）。</li>
+          <li><strong>④ 平板好按與斷網也能玩</strong>：交代 AI 做成「單一網頁檔，沒網路也能開啟、內建答對音效、按鈕像大型計算機一樣大顆好按」。</li>
+          <li><strong>⑤ 課後診斷紀錄與（選配）全班英雄榜</strong>：結算列出答錯與想太久的題目，或請 AI 順便做好 Google 試算表班級排行榜接線。</li>
+        </ol>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 提示詞範本 A｜運算精熟型互動遊戲（可直接複製修改單元主題）</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製提示詞</span>
+            </button>
+          </div>
+          <pre>請幫我開發一款給國小【中年級】練習【九九乘法反向填空，例如 7 × [ ] = 56】的互動數學遊戲，做成「單一個網頁檔」讓我存在隨身碟裡沒網路也能雙擊打開、不用另外找 MP3 就有答對答錯音效，需求如下：
+1. 【玩法與防挫折】：採用太空砲台射擊或消消樂玩法，提供「冒險闖關」、「30秒極速挑戰」與「自由練習（不會死掉＋可選想練的乘數）」三種模式。
+2. 【即時教育提醒】：答對要有可愛煙火動畫跟清脆音效；答錯別直接扣分結束，請跳出算理氣泡提醒（例如：「7 × 6 = 42 ❌，再想一下喔！」）。
+3. 【平板與電子白板好操作】：電腦能用鍵盤打字，iPad 平板畫面要有像大型計算機一樣大顆好點的虛擬數字按鈕，不會讓小朋友按歪。
+4. 【學習診斷履歷】：每局結束整理這局所有題目，按反應速度標記「神速（2秒內）」、「熟練」和「建議再練」，讓我一看就知道學生卡在哪一題。</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 提示詞範本 B｜幾何公式探究互動實驗室（可直接複製修改數學單元）</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製提示詞</span>
+            </button>
+          </div>
+          <pre>請幫我製作一個適合教室電子白板投影、也適合學生 iPad 動手操作的「【國小六年級圓面積公式推導】互動探究實驗室」網頁：
+1. 【化抽象為視覺步驟】：設計 3 個漸進頁籤——「1. 動態切割展開（可拉動滑桿調整 8/16/32/64 等分，動畫呈現扇形拼成長方形與等腰三角形）」、「2. 生活情境應用（例如比較兩個小披薩 vs 一個大披薩哪個面積大）」、「3. 階梯挑戰題庫（含思考提示與教師板書詳解切換）」。
+2. 【畫面規格】：大字體高對比配色，所有滑桿與按鈕都要適合手指拖拉點擊，並確保計算數值 100% 正確。
+3. 【隨身帶著走】：做成單一網頁檔案，不用連網就能用瀏覽器打開，也方便以後放到免費網頁空間讓學生回家用平板操作。</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 提示詞範本 C｜進階加值：幫現有遊戲接上「Google 試算表全班英雄榜」</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製提示詞</span>
+            </button>
+          </div>
+          <pre>請幫我為這套數學遊戲加上「全班跨平板即時英雄榜」功能，不花錢租伺服器、資料直接存進我自己的 Google 試算表：
+1. 請幫我寫好 Google 試算表後端要貼上的程式碼（要處理好全班 20 幾台平板同時送出成績不會撞車漏記，並自動保留每位小朋友的最高分）。
+2. 請在遊戲的「英雄榜視窗」裡面藏一個老師專用小齒輪，讓我或其他同事不用改任何程式碼，只要把申請到的試算表網址貼進去就能直接連線使用；並附一份一步一步教我怎麼貼的圖文步驟！</pre>
+        </div>
+
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：離線單檔結構、Web Audio API、48px 觸控標準與 GAS LockService</summary>
+          <div class="tech-note-body">
+            <ul>
+              <li><strong>單檔離線技術</strong>：採 HTML5 + Canvas + CSS + 原生 JavaScript 與 <code class="inline">Web Audio API</code> 振盪器合成音效，實現 100% 零外部依賴，可直接雙擊本機開啟或一鍵發布至 GitHub Pages。</li>
+              <li><strong>觸控熱區規範</strong>：平板虛擬按鈕與 D-Pad 皆維持 <code class="inline">&gt;= 48px</code> 最小觸控目標。</li>
+              <li><strong>試算表英雄榜架構</strong>：使用 <code class="inline">google_apps_script.js</code> 中的 <code class="inline">LockService.getScriptLock()</code> 防止併發寫入碰撞，並透過 <code class="inline">config.js</code> / LocalStorage 設定介面隔離教師部署 URL。</li>
+            </ul>
+          </div>
+        </details>
+
+        <h3>6.3 自動化生成教具網站之可複製技能</h3>
+        <div data-skill-chapter="ch6"></div>
+      </section>
+
+      <!-- Chapter 7 -->
+      <section class="chapter page-view" id="ch7">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 07</span>
+          <h2>第 7 章｜教學實戰（五）：導師輔導行政與校務系統智慧同步</h2>
+          <p class="chapter-lead">從一句口語隨筆，到客觀專業紀錄、Excel 存檔，再透過人機協作安全同步進臺南市輔導系統。</p>
+        </div>
+
+        <div class="callout warn">
+          <span class="callout-title">🛡️ 資安與隱私最高準則：人機協作不破密碼、不碰個資雲端</span>
+          在「臺南市輔導系統」或任何校務行政系統同步時，<strong>絕不交由 AI 儲存帳號密碼或破解驗證碼</strong>。務必由老師本人於 Chrome 完成 OpenID 與圖形驗證碼登入後，再交棒給 AI 協助比對重複紀錄與填寫欄位，且所有學生名單與 Excel 僅存放在老師個人安全硬碟中。
+        </div>
+        <div data-skill-chapter="ch7"></div>
+      </section>
+
+      <!-- Chapter 8 -->
+      <section class="chapter page-view" id="ch8">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 08</span>
+          <h2>第 8 章｜教學實戰（六）：智慧班級經營工具箱（存摺・點歌・作業盤點）</h2>
+          <p class="chapter-lead">不只出考卷與批改作業，朕 老師更用 Antigravity 親手打造了三套教室天天在用的班級經營網頁系統，並為同事做好「免寫程式一鍵建立精靈」，點開連結就能複製屬於自己班級的版本！</p>
+        </div>
+
+        <div class="tool-showcase-grid">
+          <!-- 1. 班級電子存摺 -->
+          <article class="classroom-card">
+            <div class="skill-top">
+              <div class="skill-title-wrap">
+                <div class="skill-icon" aria-hidden="true">🪙</div>
+                <div>
+                  <h4 class="skill-title">1. 班級電子存摺（羚藝汽泡水電子存摺）</h4>
+                  <div class="skill-id">免租伺服器｜只要複製一份 Google 試算表，3 分鐘建好全班銀行</div>
+                </div>
+              </div>
+              <div class="skill-badges">
+                <span class="badge">班級獎勵制度</span>
+                <span class="badge blue">含一鍵建立精靈</span>
+              </div>
+            </div>
+            <p><strong>💡 解決的班級經營痛點：</strong>紙本榮譽卡容易弄丟、算點數發薪水算到眼花，用一般 Google 試算表網頁又常遇到老師跟學生切換帳號時打不開的錯誤。</p>
+            <ul>
+              <li><strong>全班卡片與明細查詢</strong>：首頁即時呈現全班點數與幹部職稱，學生點擊自己座號就能查詢每一筆加扣點紀錄。</li>
+              <li><strong>教師端高效管理</strong>：支援單一／批量加扣點、設定幹部薪水週期、一鍵批次發薪與匯出 Excel 可開的中文清冊（管理密碼留在雲端安全驗證，學生看不到）。</li>
+            </ul>
+            <div class="wizard-highlight">
+              <strong>🧙‍♂️ 同事免寫程式一鍵套用：</strong>朕 老師已製作好「<strong>班級電子存摺・教師一鍵建立精靈</strong>」，其他老師免申請 GitHub、只需複製一份 Google 試算表，3 分鐘即可擁有自己班級的專屬存摺與 QR Code！
+            </div>
+            <div class="skill-actions">
+              <a class="btn btn-primary" href="https://ted710317-cloud.github.io/-One/sparkling-passbook/setup.html" target="_blank" rel="noopener">🧙‍♂️ 開啟班級存摺・一鍵建立精靈 ↗</a>
+              <a class="btn" href="https://ted710317-cloud.github.io/-One/sparkling-passbook/" target="_blank" rel="noopener">👀 預覽示範版電子存摺 ↗</a>
+            </div>
+          </article>
+
+          <!-- 2. 班級雲端點歌軟體 -->
+          <article class="classroom-card music">
+            <div class="skill-top">
+              <div class="skill-title-wrap">
+                <div class="skill-icon" aria-hidden="true">🎵</div>
+                <div>
+                  <h4 class="skill-title">2. 班級雲端 YouTube 點歌坊（教室點歌軟體）</h4>
+                  <div class="skill-id">大螢幕播放 ＋ 學生平板掃 QR Code 點歌 ＋ 老師手機遠端遙控</div>
+                </div>
+              </div>
+              <div class="skill-badges">
+                <span class="badge">課間氛圍營造</span>
+                <span class="badge blue">跨裝置即時同步</span>
+              </div>
+            </div>
+            <p><strong>💡 解決的班級經營痛點：</strong>下課、午休打掃或同樂會放音樂時，學生搶講台電腦點歌容易吵鬧，且常點到 10 小時循環或版權受限影片造成播放卡死。</p>
+            <ul>
+              <li><strong>大螢幕與手機各看各的</strong>：教室投影大螢幕會自動生出點歌 QR Code，學生拿平板／手機一掃不用登入就能點播並寫「給全班的點播寄語」。</li>
+              <li><strong>教室守門員機制</strong>：自動限制歌曲時長（預設 6 分鐘）、限制每人同時排隊 2 首、過濾重複歌；遇版權受限禁止嵌入的 MV 會於 3 秒內自動跳下一首，絕不卡場。</li>
+              <li><strong>民主互動與老師遙控</strong>：支援同學對喜歡的歌按讚（👍）優先插播，老師也能用手機登入行動後台遠端切歌或開啟先審核後播放。</li>
+            </ul>
+            <div class="skill-actions">
+              <a class="btn btn-primary" href="https://ted710317-cloud.github.io/607sing/" target="_blank" rel="noopener">🎵 開啟班級點歌坊入口頁 ↗</a>
+              <a class="btn" href="https://ted710317-cloud.github.io/607sing/player.html" target="_blank" rel="noopener">🖥️ 教室大螢幕播放端 ↗</a>
+              <a class="btn" href="https://ted710317-cloud.github.io/607sing/request.html" target="_blank" rel="noopener">📱 學生點歌端 ↗</a>
+            </div>
+          </article>
+
+          <!-- 3. 盤點作業網頁 -->
+          <article class="classroom-card homework">
+            <div class="skill-top">
+              <div class="skill-title-wrap">
+                <div class="skill-icon" aria-hidden="true">📋</div>
+                <div>
+                  <h4 class="skill-title">3. 班級作業佈告欄（極速盤點作業網頁）</h4>
+                  <div class="skill-id">點開就能用｜資料存在電腦裡斷網不遺失，也能同步 Padlet 聯絡簿</div>
+                </div>
+              </div>
+              <div class="skill-badges">
+                <span class="badge">作業收繳盤點</span>
+                <span class="badge blue">含一鍵建立精靈</span>
+              </div>
+            </div>
+            <p><strong>💡 解決的班級經營痛點：</strong>每天早自習與下課組長收作業逐一畫記太花時間，全班一直問「還有誰沒交？」，老師還要手動整理未交名單傳給家長群組。</p>
+            <ul>
+              <li><strong>極速反向點選</strong>：預設全班皆「已交（綠燈）」，組長上台只需點選 1～2 位未交同學（紅燈 ❌），3 秒完成登記！</li>
+              <li><strong>晨間請假鎖定與聯絡簿同步</strong>：可先標註請假同學避免誤記；亦支援自動同步 Padlet 聯絡簿解析當日應交作業項目。</li>
+              <li><strong>黑板大看板＋全齊煙火特效</strong>：全螢幕投影讓後排同學一目了然；當某科 100% 繳齊時觸發滿版彩帶煙火 🎉，並可一鍵複製 LINE 催繳通知文字。</li>
+            </ul>
+            <div class="wizard-highlight">
+              <strong>🧙‍♂️ 同事免寫程式一鍵套用：</strong>朕 老師同樣製作了「<strong>班級作業佈告欄・一鍵建立精靈</strong>」，只要 3 步驟輸入班級座號與設定，就能立刻產出專屬自己班級的作業盤點看板！
+            </div>
+            <div class="skill-actions">
+              <a class="btn btn-accent" href="https://ted710317-cloud.github.io/607-homework-board/wizard.html" target="_blank" rel="noopener">🧙‍♂️ 開啟盤點作業・一鍵建立精靈 ↗</a>
+              <a class="btn" href="https://ted710317-cloud.github.io/607-homework-board/" target="_blank" rel="noopener">👀 預覽線上作業佈告欄 ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 給同事的延伸應用：請 Antigravity 幫你客製專屬班級經營網頁的提示詞範本</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製提示詞</span>
+            </button>
+          </div>
+          <pre>請幫我設計一個給國小班級電子白板使用的「班級經營工具」單頁網頁，需求如下：
+1. 班級共 26 位學生，按鈕與座號方塊要大顆，方便組長用手指在白板上點擊。
+2. 記錄的資料要直接留在這台瀏覽器裡，關掉重開或教室斷網也不會不見，並做一個按鈕可以匯出成 Excel 打開備份。
+3. 點按時加上溫和提示音效，全班都完成時要有煙火鼓勵動畫！</pre>
+        </div>
+
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：三大班級經營系統技術架構（GAS 純 JSON API / MQTT / LocalStorage）</summary>
+          <div class="tech-note-body">
+            <ul>
+              <li><strong>班級電子存摺</strong>：GitHub Pages 純靜態前端 ＋ Google Apps Script 純 JSON API 試算表後端，解決多 Google 帳號 404 與 CORS 問題並把管理者密碼置於後端驗證。</li>
+              <li><strong>教室點歌坊</strong>：<code class="inline">player.html</code> 與 <code class="inline">request.html</code> 透過 <strong>MQTT</strong> 即時訊息推播達成跨裝置雙向同步與遠端切歌。</li>
+              <li><strong>作業佈告欄</strong>：純前端單頁應用預設採用瀏覽器 <code class="inline">LocalStorage</code> 離線存檔（可匯出 UTF-8 BOM CSV），亦選配串接 Padlet 聯絡簿與 Firebase 雲端即時同步。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- Chapter 9: /swarm Multi-Agent Collaboration Case Study -->
+      <section class="chapter page-view" id="ch9">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 09</span>
+          <h2>第 9 章｜進階實戰：用 <code class="inline">/swarm</code> 召喚 4 人 AI 設計工程團隊，打造屬於老師的高質感網站</h2>
+          <p class="chapter-lead">這份手冊網站本身就是最好的活教材！當老師想要持續美化、升級整個教學網站時，可下達 <code class="inline">/swarm</code> 指令自己當「總召」，召喚 4 位 AI 專家組團在共享留言板互審、實機截圖抓蟲，一步步磨到滿意再上線。</p>
+        </div>
+
+        <h3>9.1 為什麼老師需要 <code class="inline">/swarm</code> 多角色協作？（從「單打獨鬥」到「跨處室籌備會」）</h3>
+        <p>很多老師請單一 AI 改網頁時，常會遇到一個困擾：叫它「寫程式順便把畫面弄好看」，它往往只顧著把功能寫出來，卻忽略了字太小、手機會被擋住、深色模式很刺眼；甚至寫完後自己檢查，還會自信滿滿地說「沒問題了」，結果老師一打開手機看卻處處走鐘。</p>
+        <p>使用 Antigravity 的 <strong><code class="inline">/swarm</code>（多代理協作團隊）</strong>，就像老師在學校當<strong>活動總召</strong>，找來四位不同專長的夥伴開一場高效率的籌備會：</p>
+        <ol>
+          <li><strong>各自守住專業防線</strong>：有人專看美感、有人專寫程式、有人專門挑「一般老師會不會找不到按鈕」的毛病。</li>
+          <li><strong>共享留言板公開互審</strong>：四位 AI 在同一張留言板上對話，工程師做完本機網頁後，不會自己喊過關，而是立刻請「一般使用者」真的開瀏覽器截圖測試，再交給「美術老師」和「美工設計師」用眼睛看截圖把關。</li>
+          <li><strong>先討論方案，再請老師拍板</strong>：遇到審美或版面選擇時，團隊會先討論出具體方案（例如方案 A／方案 B）給老師挑選，老師不需要懂任何 CSS 或 HTML 語法，只要用白話文說出想法就能指揮全場！</li>
+        </ol>
+
+        <div class="diagram-box diagram-flow-wrap">
+          <div class="flow-diagram" role="list" aria-label="老師指揮 /swarm 團隊改版四步驟流程圖">
+            <div class="flow-step is-info" role="listitem">
+              <div class="flow-title">1. 老師下達分工指令</div>
+              <div class="flow-desc">指定網址與 4 位角色</div>
+              <div class="flow-sub">先體檢討論、暫不亂改</div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-step is-gold" role="listitem">
+              <div class="flow-title">2. 留言板討論／截圖</div>
+              <div class="flow-desc">實機拍攝桌面與手機畫面</div>
+              <div class="flow-sub">互審抓出視覺與操作盲點</div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-step is-accent" role="listitem">
+              <div class="flow-title">3. 方案請老師拍板</div>
+              <div class="flow-desc">收斂共識或 A/B 選項</div>
+              <div class="flow-sub">老師白話挑出理想風格</div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"></div>
+            <div class="flow-step is-primary" role="listitem">
+              <div class="flow-title">4. 實作驗收再上傳</div>
+              <div class="flow-desc">跨螢幕截圖確認無誤</div>
+              <div class="flow-sub">老師點頭後才推上雲端</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>9.2 幕後直擊：4 位 AI 專家如何歷經 V1 → V8 把本網站磨到發亮？</h3>
+        <p>為了讓手冊網站既保有台灣校園的人文溫度，又兼顧電腦與手機的閱讀體驗，朕 老師實際組建了一個 <strong>4 人 AI 團隊</strong>，各自守住不同防線：</p>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h4>🎨 專業美術老師</h4>
+            <p>守住「教育溫度與書畫構圖」——把關宣紙暖米底色、墨松綠與硃砂批改色調，確保書法字體氣勢、留白比例與傳統落款印章的神韻。</p>
+          </div>
+          <div class="info-card">
+            <h4>🖌️ 美工設計師</h4>
+            <p>守住「視覺系統與像素細節」——統一全站色彩變數、拆解字級階梯，並把美學理念翻譯成工程師能精準執行的排版規格。</p>
+          </div>
+          <div class="info-card">
+            <h4>💻 程式工程師</h4>
+            <p>守住「技術落地與零壞檔」——修正網頁程式與深淺色文字對比、測試各種螢幕大小不跑版，在本機預覽確認後依老師點頭才上傳。</p>
+          </div>
+          <div class="info-card">
+            <h4>👩‍🏫 一般使用者（第一線教師）</h4>
+            <p>守住「真實現場好不好用」——實際用大螢幕電腦、一般手機與小螢幕舊手機測試點擊搜尋和按鈕，專抓「看起來很美、但一滑就卡住」的盲點。</p>
+          </div>
+        </div>
+
+        <h4>這套網站歷經 8 個版本（V1 → V8）的真實打磨故事</h4>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="swarmStoryCaption">
+          <table>
+            <caption id="swarmStoryCaption" class="visually-hidden">手冊網站歷經 V1 到 V8 的四角色協作打磨歷程</caption>
+            <thead>
+              <tr>
+                <th scope="col">階段</th>
+                <th scope="col">誰發現了關鍵問題？</th>
+                <th scope="col">團隊怎麼協作解決？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="階段"><strong>V1 → V3</strong><br>全站大健檢與三階段優化</td>
+                <td data-label="誰發現了關鍵問題？"><strong>一般使用者</strong>實機點擊後揪出四大痛點：<br>1. 在內頁搜尋「作文」竟然會跳回首頁最頂端，令人迷路。<br>2. 切到「護眼深色」時，第 3 章流程圖依然是刺眼的純白底。<br>3. 首頁最顯眼按鈕叫人下載 4.76 MB PDF，卻沒引導新手去第 1 章。<br>4. 手機版首頁清單塞太滿，往下滑要滑將近 <strong>7 個手機螢幕</strong>那麼長，且按鈕差點被底部導覽條擋住。</td>
+                <td data-label="團隊怎麼協作解決？">四角色先共同排定「<strong>必改痛點 → 體驗升級 → 視覺精修</strong>」三級優先順序並取得共識；工程師完成初版後，一般使用者、美術老師與美工設計師透過 <strong>V2 實機截圖</strong>再抓出「桌面雙標題、手機短標題消失、搜尋框雙重叉叉、奏摺直書『助／理』斷詞」等細節，修整至 <strong>V3</strong> 全員看圖驗收通過才正式上線。</td>
+              </tr>
+              <tr>
+                <td data-label="階段"><strong>V4</strong><br>一張手機圈圖引出的「毛筆字型破案」</td>
+                <td data-label="誰發現了關鍵問題？"><strong>老師</strong>用手機截圖圈出首頁「奏摺」，希望文字放大到佔整體 80%、署名改為正方形「朕」字印章，且「不要像單純的標楷體」。</td>
+                <td data-label="團隊怎麼協作解決？"><strong>美術老師</strong>點出原因：原本字太小又被網頁強制假加粗，把毛筆筆鋒抹平了才像標楷體；<strong>美工設計師</strong>更挖出同一套字型裡<strong>真正的粗體毛筆字（莫大毛筆粗體版）</strong>與中楷搭配，並建議手機版取消橫格線改純宣紙底紋。兩人共同提出「<strong>方案 A：紅底白字方印</strong>」與「方案 B：紅線白底方印」，老師選出方案 A 完成 <strong>V4</strong>。</td>
+              </tr>
+              <tr>
+                <td data-label="階段"><strong>V5 → V6</strong><br>統一橫書秩序與桌面大字體</td>
+                <td data-label="誰發現了關鍵問題？"><strong>老師</strong>希望電腦版也跟手機版一樣採「橫書」配置，並把奏摺與摘要字型再放大、加粗；看過 V5 後再加碼要求「電腦桌面版字型再更大一點」。</td>
+                <td data-label="團隊怎麼協作解決？"><strong>美術老師</strong>與<strong>美工設計師</strong>抓出「頭像與橫書奏摺並排」的黃金寬度（讓電腦大畫面不留大片空白），並在 <strong>V6</strong> 約定「只單獨放大電腦版的標題與內文字級」，由一般使用者再次用手機實測，確認已經完美的手機版畫面完全沒被弄亂。</td>
+              </tr>
+              <tr>
+                <td data-label="階段"><strong>V7 → V8</strong><br>大螢幕置中、消滅孤單單字與小手機防撞印</td>
+                <td data-label="誰發現了關鍵問題？"><strong>老師</strong>提出「電腦版排版置中」，看完 V7 後更精準補充：「我要的是，在奏摺內的文字可以在奏摺內置中。」</td>
+                <td data-label="團隊怎麼協作解決？"><strong>V7</strong> 讓寬螢幕置中對齊時，<strong>美術老師</strong>看截圖抓出主標題最後只剩一個「教」字孤零零掉在第二行，立刻請工程師調整斷行讓兩行字數平均。<br><strong>V8</strong> 把奏摺標題和兩行御批改成匾額式置中對齊，並請<strong>一般使用者</strong>換成小螢幕窄手機實測角落邊距——確認不折字、也不會撞到右下角「朕」字印章才正式上傳！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout accent">
+          <span class="callout-title">💡 老師看了最有感的重點</span>
+          整個改版過程，老師完全不用懂任何網頁設計或排版語法！您只需要當好「真實使用現場的把關者」，講出「字想放大一點」、「想要正方形印章」、「文字在奏摺裡置中」，專業細節就會由 AI 團隊彼此補位完成！
+        </div>
+
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：V1～V8 實際採用的 CSS 技術細節（Viewport、字重與平衡斷行）</summary>
+          <div class="tech-note-body">
+            <ul>
+              <li><strong>跨螢幕實機截圖測試</strong>：工程師以 Playwright 實測桌面 <code class="inline">1440×900</code> / <code class="inline">1920×1080</code> 與手機 <code class="inline">390×844</code> / <code class="inline">360×780</code>，並修正首頁總覽長達 <code class="inline">5,752px</code> 之卡片冗長問題。</li>
+              <li><strong>毛筆雙字重字型</strong>：取消 <code class="inline">11px</code> 小字與瀏覽器合成假粗體，改為直接載入 <code class="inline">Bakudai-Bold.woff2</code>（700）於印章並以 <code class="inline">Bakudai-Medium.woff2</code>（400–500）呈現內文。</li>
+              <li><strong>精準置中與斷行</strong>：透過桌面專屬 CSS <code class="inline">@media</code> 將主標放大至 <code class="inline">34px</code>、內文 <code class="inline">18px</code>，並使用 <code class="inline">text-wrap: balance;</code> 消除中文字串單字孤行。</li>
+            </ul>
+          </div>
+        </details>
+
+        <h3>9.3 老師可以直接照抄的「指派 Swarm 指令範例庫」</h3>
+        <p>不會下專業指令沒關係！底下直接以 <strong>朕 老師這次親手指揮團隊的真實指令</strong> 當範例，拆解成三套最實用的白話公式，老師只要改掉網址與需求就能直接套用：</p>
+
+        <div class="tool-showcase-grid">
+          <div class="info-card">
+            <h4>📌 公式一：組團診斷公式（先體檢、給建議，別急著亂改）</h4>
+            <p><strong>適用時機</strong>：剛做好一個班級網頁、數學遊戲或科別網站，想聽聽不同專家意見再決定怎麼改。</p>
+            <div class="skill-prompt-box">
+              <strong>💬 朕 老師真實示範指令：</strong><br>
+              <span>「/swarm https://ted710317-cloud.github.io/antigravity-teacher-guide/ 我想要持續對這個網站來製作美化。我需要四個角色：1. 專業的美術老師 2. 美工設計師 3. 撰寫的程式工程師 4. 一般使用者，他要來看這個網頁好不好用、合不合用。我想要請這四個角色互相協作，然後給我建議提出讓我參考。」</span>
+            </div>
+            <ul class="card-list">
+              <li>看完團隊整理好的建議清單覺得很滿意 → 回覆：<strong><code class="inline">依照團隊的建議幫我執行</code></strong></li>
+              <li>團隊在本機改完並截圖驗收過後 → 回覆：<strong><code class="inline">請幫我上傳</code></strong></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h4>📌 公式二：截圖圈選＋先討論給方案再製作（視覺微調不走鐘）</h4>
+            <p><strong>適用時機</strong>：手機或電腦滑一滑，發現某個區塊想改得更有質感，但一時不知道怎麼改最好看。</p>
+            <div class="skill-prompt-box">
+              <strong>💬 朕 老師真實示範指令（附上圈選好的手機截圖）：</strong><br>
+              <span>「我想要請美術老師及美工再討論一下。我想要把圈起來的地方『奏摺』的字放大，讓它可以清楚的被看見。字大小希望可以佔整個奏摺的 80%。然後下面的署名，我想用一個正方形的印章，只寫一個『朕』。那這個『朕』的字型，我也希望是跟上面一樣的字，不要是單純的標楷體。請他們兩個依照我的想法，可以給我建議跟討論。」</span>
+            </div>
+            <ul class="card-list">
+              <li><strong>💡 實作小撇步</strong>：手機截圖用內建畫筆圈起來傳到電腦後，直接把圖片拖進 Antigravity 對話框（或按 <code class="inline">Ctrl + V</code> 貼上）就能指給 AI 看！</li>
+              <li>兩位設計角色討論出 A、B 兩款方案給您挑選後 → 回覆：<strong><code class="inline">好的，可以請你依照 A 方案請工程師來幫我製作。</code></strong></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h4>📌 公式三：分段微調＋看過滿意再上傳（像真人對稿一樣省心）</h4>
+            <p><strong>適用時機</strong>：方向對了，想要一邊看本機畫面、一邊把文字大小或對齊微調到剛剛好。</p>
+            <ol>
+              <li><code class="inline">我想要電腦閱讀版的配置跟手機閱讀版的配置一樣。都是以橫書的方式配置。此外，我想要把摘要上面的字型再放大、再加粗。</code></li>
+              <li><code class="inline">電腦桌面版的字型我還想要再更大一點。</code></li>
+              <li><code class="inline">電腦版 排版置中</code></li>
+              <li><code class="inline">我要的是，在奏摺內的文字可以在奏摺內置中。</code></li>
+              <li><code class="inline">謝謝，請你幫我上傳。</code></li>
+            </ol>
+            <p><strong>心法提醒</strong>：不用一次把所有想法硬塞在第一句！每次只講 1～2 個直覺調整，讓團隊改好並測完手機與電腦截圖給您看，確認完全符合想像再說「請幫我上傳」，最不容易改壞原本滿意的版面。</p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 萬用複製範本｜套用到您自己的班級網頁或互動教具（先開啟網頁專案資料夾再貼上）</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製指令</span>
+            </button>
+          </div>
+          <pre>/swarm 【貼上您的網站網址，或說明工作區裡的資料夾名稱】
+我想要持續優化與美化這個教學網站（目標對象是國小學生與家長／校內老師）。
+請幫我組建 4 個角色互相協作，先分析問題並給我具體改善建議（先不要直接修改上傳）：
+1. 專業的美術老師：檢視配色和諧度、文字大小階層與閱讀舒適度。
+2. 美工設計師：檢查版面留白、手機與平板操作按鈕好不好點，提出具體視覺方案。
+3. 程式工程師：檢查程式碼有沒有小錯誤、深淺色模式或不同螢幕尺寸會不會破版。
+4. 一般使用者（真實老師／家長視角）：實際開啟電腦版與手機版操作截圖，指出會讓人困惑或卡住的地方。</pre>
+        </div>
+
+        <div class="callout warn">
+          <span class="callout-title">⚠️ 貼心小提醒：什麼時候該開 <code class="inline">/swarm</code>？什麼時候用一般對話就好？</span>
+          因為 <code class="inline">/swarm</code> 會同時請多位 AI 專家分工思考、對話與開瀏覽器截圖，消耗的對話額度會比單一 AI 聊天高一些。<br>
+          <strong>建議用法</strong>：平常改錯字、微調單一功能或出一份小考卷，用一般對話最省最快；遇到「<strong>整個網站大健檢、需要有人幫你同時測電腦＋手機畫面、或想讓美術與工程互相把關</strong>」時，再召喚 <code class="inline">/swarm</code> 出馬，就能發揮最大戰力！
+        </div>
+      </section>
+
+      <!-- Chapter 10 -->
+      <section class="chapter page-view" id="ch10">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 10</span>
+          <h2>第 10 章｜進階實戰：用對話幫 AI 聘請專屬角色、新增指令與團隊養成（免碰設定檔）</h2>
+          <p class="chapter-lead">很多老師聽到「設定角色、改什麼 MD 檔、寫指令語法」就會卻步——其實在 Antigravity 裡，<strong>您根本不用自己動手建檔案，也不用背任何英文副檔名！</strong>只要打開想工作的資料夾，像跟真人助理聊天一樣用「白話文」跟它討論，它就會自己給您設定建議、自己把角色跟指令建好存進資料夾。</p>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">💬 先記住最重要的一句話：會打字聊天，就能完成所有設定！</span>
+          以前可能要教老師自己開記事本寫檔案、注意英文大寫、還要擔心存錯副檔名；現在只要<strong>在 Antigravity 對話框用口語交代</strong>：「<em>這個資料夾以後都幫我做四年級國語備課，請建議角色設定，並幫我直接存成專屬角色跟常用指令</em>」，從「出點子、寫規則、改指令、綁定子資料夾」全部都能靠對話一站完成！
+        </div>
+
+        <h3>10.1 不用寫程式、不碰複雜檔案！讓 AI 記住角色的 3 種聊天方式</h3>
+        <p>每次開新對話都要重講一次「請扮演國小老師、用台灣繁體中文、注意學生程度」很累對吧？依任務性質，您可以用以下三種超直覺的方式指揮 Antigravity：</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="agentsModeCaption">
+          <table>
+            <caption id="agentsModeCaption" class="visually-hidden">在 Antigravity 用對話設定角色的 3 種方式比較表</caption>
+            <thead>
+              <tr>
+                <th scope="col">您想怎麼讓 AI 進入角色</th>
+                <th scope="col">在 Antigravity 怎麼做</th>
+                <th scope="col">效果與優點</th>
+                <th scope="col">最適合的教學情境</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 這回合先講一聲</strong></td>
+                <td>直接在對話框開頭口語交代一句</td>
+                <td>最隨手即用，講完立刻開始做，但關掉分頁就恢復一般助理。</td>
+                <td>偶爾才做一次的小事（例如臨時寫一封校慶通知單）。</td>
+              </tr>
+              <tr>
+                <td><strong>2. 請它記在這個資料夾（最推薦！）</strong></td>
+                <td>直接在該資料夾聊天，說一聲：<strong>「幫我把這個角色常駐記在資料夾裡」</strong></td>
+                <td>以後只要打開這個資料夾聊天，它<strong>一開場就自動變成該科專家</strong>，永遠不必再重複解釋！</td>
+                <td>長期固定的教學工作區（備課區、考卷出題區、互動教具區）。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 對話幫它加「專屬指令」或組團隊</strong></td>
+                <td>直接請它：<strong>「幫我新增一個快速指令」</strong>或<strong>「幫我設好三人共備團隊」</strong></td>
+                <td>把常做的複雜流程變成「講關鍵字就照辦」的專屬指令，甚至同時找老師＋美工＋工程師先開會再動工！</td>
+                <td>定期批改全班作文、自動生考卷 Word、開發班級小工具。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：Antigravity 背後自動產生的 AGENTS.md 與 SKILL.md 角色檔案機制</summary>
+          <div class="tech-note-body">
+            <p>老師全程都不需要自己寫「MD 檔」；而對有程式經驗或想手動調整的老師而言，背後對應的是 Antigravity 的純文字 Markdown 規範：</p>
+            <ul>
+              <li><strong>常駐角色記憶卡（<code class="inline">AGENTS.md</code> / <code class="inline">GEMINI.md</code>）</strong>：存於目標資料夾（不寫 YAML frontmatter，單檔上限 <code class="inline">24 KB</code>），決定常駐身分、語氣與紅線，並支援從子資料夾向上層目錄自動繼承合併。</li>
+              <li><strong>按需步驟手冊（<code class="inline">SKILL.md</code> ＋ <code class="inline">.agents/</code>）</strong>：負責把具體工作流程、腳本與多專家子代理（<code class="inline">agents/*.md</code>）模組化，只在喚醒對應工作時才載入，不佔日常對話記憶額度。</li>
+            </ul>
+          </div>
+        </details>
+
+        <h3>10.2 不知道角色怎麼設？直接找 Antigravity「先討論、要建議、再一鍵建立」</h3>
+        <p>很多老師剛開始會卡在「我想聘請一位專屬助理，但我不知道要開什麼條件才好用耶……」別擔心！<strong>把 Antigravity 當成已經認識教育現場的顧問，先問它建議、跟它討論定案，最後再請它自己建檔</strong>是最順手的 3 部曲：</p>
+        <ol>
+          <li><strong>步驟 1｜說出工作目標，直接請 Antigravity 給角色建議</strong>：先告訴它這個資料夾要拿來做什麼（例如出中年級數學考卷、改高年級作文），問它：「<em>你建議這個角色應該具備哪些個性、口吻跟教學紅線？先列出來跟我討論。</em>」</li>
+          <li><strong>步驟 2｜像跟同事聊天一樣，用白話文補充或刪減</strong>：看完 AI 給的建議，覺得太嚴肅或太難，就直接回一句：「<em>很好！不過學生基礎偏弱，題目敘述幫我改生活化一點，再幫我多加一條『每次都要先給我看大綱再做』。</em>」</li>
+          <li><strong>步驟 3｜拍板定案，一句話請它存好角色與新增指令</strong>：討論滿意後，只要說：「<em>就這樣定案！請直接幫我在這個資料夾建好專屬角色跟指令，以後我進來只要講『出小考』或打指令就自動照這套標準執行。</em>」</li>
+        </ol>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 範本 A｜從零開始！請 Antigravity 一起討論並幫資料夾建立角色（可直接貼上對話）</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製對話</span>
+            </button>
+          </div>
+          <pre>我把目前打開的這個資料夾專門拿來做「國小高年級備課與作文指導」。
+我想要幫這個資料夾設定一位固定的專屬 AI 助教角色，但我不太確定細節要設哪些比較好。
+請你先站在資深台灣國小老師的角度，建議我這個角色該設定：
+1. 專業背景與教學年資定位
+2. 對學生與對老師的說話語氣
+3. 絕對不能踩的教學紅線（至少 4 條）
+4. 固定的輸出格式與確認步驟
+
+請先用條列式列給我看、跟我討論；等我確認或補充完我的習慣後，再請你自動幫我把角色記憶卡存進這個資料夾裡，我不需要自己開檔案設定！</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 範本 B｜透過對話隨時為角色「新增專屬指令」或修改工作規矩</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製對話</span>
+            </button>
+          </div>
+          <pre>請幫我把我目前這個資料夾的專屬角色，再「新增兩項新指令／規矩」並直接更新存檔：
+1. 以後只要我在對話裡用中文說「幫我整理家長通知」，就自動把內容改成溫暖親切、分段清楚、含回條勾選欄的 LINE 與紙本兩用版本。
+2. 以後只要我在對話裡說「幫這份考卷健檢」，就先幫我檢查有沒有超綱生字、選項長度落差太大，以及學生常見迷思有沒有放進誘答裡。
+
+改好之後請順便告訴我「已經幫這個資料夾記好哪些新指令」，並讓我直接試用一次看看！</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>💬 範本 C｜用對話一句話建立「老師 × 美工 × 工程師」三人共備團隊（做教具必備）</span>
+            <button type="button" class="copy-btn" data-copy-code>
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製對話</span>
+            </button>
+          </div>
+          <pre>這個資料夾以後專門拿來做「課堂互動教具與教學小遊戲」。
+請你直接幫我把這個資料夾設定成「常駐三人共備團隊」模式並自動存好規則，成員固定為：
+1. 👩‍🏫 國小資深教師：顧好教學目標、學生常見迷思與平板課堂節奏。
+2. 🎨 專業美工與介面設計師：設計護眼高對比配色、乾淨版面與小朋友好點擊的大按鈕。
+3. 💻 教具程式工程師：確保小朋友一直連點也不會當機、手機電腦都好用，並讓老師之後好改題庫。
+
+並幫我記好一條討論默契：只要我提出「新教具或大改版」，三位專家要先各自發表意見並達成共識給我看再動工；如果只是「改幾個錯字或小細節」，就直接幫忙處理不用冗長開會！</pre>
+        </div>
+
+        <h3>10.3 怎麼讓不同子資料夾自動換不同老師？（一樣全部用講的就搞定）</h3>
+        <p>很多老師工作區裡同時放著「備課」、「考卷」、「互動教具」好幾個資料夾。您完全不需要一個一個打開去手動建立檔案，只要開著最外層的大資料夾，直接在對話裡指派就好：</p>
+        <ol>
+          <li><strong>步驟 1｜把不同用途的東西放進不同子資料夾</strong>：例如在您的教學工作區底下，開好「備課教學」、「命題考卷」、「互動教具」三個資料夾（不會開資料夾也能直接叫 Antigravity 幫您建！）。</li>
+          <li><strong>步驟 2｜直接對 Antigravity 口頭分派三個資料夾的角色</strong>：例如對它說：「<em>請幫我建立底下這三個子資料夾，並幫我分別設定專屬角色：備課區要溫暖資深導師、考卷區要嚴謹審題官、教具區要三人共備團隊；另外最外層幫我記住『全區一律用台灣繁體中文與全形標點』！</em>」</li>
+          <li><strong>步驟 3｜打開子資料夾驗收確認</strong>：之後想出考卷時，從左側欄開啟「命題考卷」資料夾開新對話，隨口問一句：「<em>請問你現在在這個資料夾扮演誰？會怎麼幫我審題？</em>」，只要它立刻進入審題官模式，就代表切換成功啦！</li>
+        </ol>
+
+        <div class="diagram-box">
+          <svg width="780" height="205" viewBox="0 0 780 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="透過對話指派後，不同子資料夾自動切換不同 AI 角色圖解">
+            <rect x="170" y="10" width="440" height="62" rx="12" fill="var(--svg-hub-bg)"/>
+            <text x="390" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="var(--svg-hub-text)">📁 母資料夾：我的教學工作區（一句話設好總規矩）</text>
+            <text x="390" y="55" text-anchor="middle" font-size="11.5" fill="var(--svg-hub-sub)">全區自動繼承：台灣繁體中文、全形標點、學生資料保護（背後自動存記憶卡）</text>
+
+            <line x1="390" y1="72" x2="390" y2="94" stroke="var(--svg-primary-stroke)" stroke-width="2.2"/>
+            <line x1="130" y1="94" x2="650" y2="94" stroke="var(--svg-primary-stroke)" stroke-width="2.2"/>
+            <line x1="130" y1="94" x2="130" y2="118" stroke="var(--svg-primary-stroke)" stroke-width="2.2"/>
+            <line x1="390" y1="94" x2="390" y2="118" stroke="var(--svg-primary-stroke)" stroke-width="2.2"/>
+            <line x1="650" y1="94" x2="650" y2="118" stroke="var(--svg-primary-stroke)" stroke-width="2.2"/>
+
+            <rect x="18" y="120" width="224" height="74" rx="12" fill="var(--svg-gold-bg)" stroke="var(--svg-gold-stroke)" stroke-width="2"/>
+            <text x="130" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-gold-text)">📂 備課教學區</text>
+            <text x="130" y="163" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">自動變身：國小資深導師</text>
+            <text x="130" y="180" text-anchor="middle" font-size="11" fill="var(--svg-text-muted)">溫暖鷹架・保護孩子寫作童趣</text>
+
+            <rect x="278" y="120" width="224" height="74" rx="12" fill="var(--svg-accent-bg)" stroke="var(--svg-accent-stroke)" stroke-width="2"/>
+            <text x="390" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-accent-text)">📂 命題考卷區</text>
+            <text x="390" y="163" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">自動變身：嚴謹命題審題官</text>
+            <text x="390" y="180" text-anchor="middle" font-size="11" fill="var(--svg-text-muted)">檢查迷思誘答・生字不超綱</text>
+
+            <rect x="538" y="120" width="224" height="74" rx="12" fill="var(--svg-primary-bg)" stroke="var(--svg-primary-stroke)" stroke-width="2"/>
+            <text x="650" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--svg-primary-text)">📂 互動教具區</text>
+            <text x="650" y="163" text-anchor="middle" font-size="11.5" fill="var(--svg-text)">自動召開：師 × 美工 × 工程</text>
+            <text x="650" y="180" text-anchor="middle" font-size="11" fill="var(--svg-text-muted)">先三方討論共備，再動手寫程式</text>
+          </svg>
+        </div>
+
+        <div class="callout" style="border-left: 5px solid #0f766e; background: linear-gradient(135deg, rgba(15,118,110,0.08), rgba(201,138,27,0.08));">
+          <span class="callout-title">📦 懶人參考範本包（想直接拿現成文字叫 Antigravity 幫您套用也可以！）</span>
+          朕 老師已把現場實測好用的「<strong>資深備課教師、命題審題專責教師、三人教具共備團隊、手冊專業編輯</strong>」四份設定內容打包整理好。<strong>連解壓縮都不用，也完全不必懂檔名或副檔名</strong>——下載後直接把整包 <code class="inline">.zip</code> 拖進 Antigravity 對話框說：「<strong>請幫我從裡面挑一份最適合的設定成這個資料夾的專屬角色，並依照我的需要微調！</strong>」，剩下的全交給它處理即可！
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <a class="btn btn-primary" href="./downloads/teacher-agents-templates.zip" download>⬇️ 下載：教學角色現成參考包 (.zip)</a>
+          </div>
+        </div>
+
+        <h3>10.4 實戰方法論解密：從「專業投資經理人訓練」遷移到「打造教學專家團隊」</h3>
+        <p>這套調教團隊的方法，其實是朕 老師先在完全獨立的研究資料夾裡，拿<strong>「分析公開市場資料、控管風險」</strong>當作高強度練習場，靠著不斷跟 AI 對話檢討磨出來的！以下完全抽離所有私人數據與標的，只保留這 <strong>4 個放回教室改作文、審考卷立刻能用的專家養成秘訣</strong>：</p>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h4>① 數字交給工具先算，人設專心做判斷</h4>
+            <p>絕不讓 AI 憑印象亂猜數字！先請程式工具整理好客觀數據與報表，再讓 AI 專家角色<strong>「只看真實數據講話」</strong>；個人的私密紀錄則另外隔離存放，分享設定給同事時 100% 安全不外洩。</p>
+          </div>
+          <div class="info-card">
+            <h4>② 團隊拆成「組長—研究員—審核員」</h4>
+            <p>遇到幾十筆資料一起分析時，不讓單一視窗硬吞全部，而是在對話指派：<strong>組長</strong>控管節奏與彙整、<strong>研究員</strong>用固定表格格式逐一分析單一對象、<strong>審核員</strong>交叉挑毛病，避免漏看盲點。</p>
+          </div>
+          <div class="info-card">
+            <h4>③ 規定情報分級＋死守品質紅線</h4>
+            <p>要求團隊查資料時必須寫清楚來源可信度（<code class="inline">【官方】</code>／<code class="inline">【已確認】</code>／<code class="inline">【多方報導】</code>／<code class="inline">【傳聞待查】</code>），並說死安全紅線（例如：<strong>沒達及格安全線一定要直說「不推薦」</strong>，不能只挑好聽的講）。</p>
+          </div>
+          <div class="info-card">
+            <h4>④ 在對話裡一邊檢討、一邊請團隊更新記憶卡</h4>
+            <p>當老師的想法調整了（例如從「快速試錯衝刺」改成「長期穩健陪伴」），不要只隨口提醒一句就算了，而是請團隊列出一張<strong>《舊習慣 vs. 新標準調整對照表》</strong>，確認沒問題後請它<strong>自己存進工作區基準記憶卡</strong>！之後每次複盤它都先讀那份最新標準，團隊就真的記住老師的最新要求了。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="agentsTransferCaption">
+          <table>
+            <caption id="agentsTransferCaption" class="visually-hidden">專家團隊養成技法與教學現場復刻對照表</caption>
+            <thead>
+              <tr>
+                <th scope="col">投資研究團隊的訓練秘訣</th>
+                <th scope="col">老師用對話搬進教學現場的做法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>客觀數字先算好（防 AI 編故事）</strong></td>
+                <td>批改作文與說數學前，先讓程式算出正確字數與一字不漏的逐字稿；出社會題前先匯出課綱題庫文字，再請審題老師角色看真資料把關。</td>
+              </tr>
+              <tr>
+                <td><strong>組長＋研究員＋審核員分工</strong></td>
+                <td>批改全班 26 篇作文或發表影片時：組長先備份轉檔 → 研究員逐篇打草稿評語 → 審核員檢查全班給分標準是否一視同仁 → 組長生出總表。</td>
+              </tr>
+              <tr>
+                <td><strong>來源分級＋畫死評分紅線</strong></td>
+                <td>社會科命題要求標出「課本原文 / 課綱 / 補充」；發表批改則口頭訂死規矩：「沒聲音直接 1 顆星」、「聽不清楚就壓低總分上限」，不准 AI 一昧給滿分安慰。</td>
+              </tr>
+              <tr>
+                <td><strong>透過對話檢討＋更新基準記憶卡</strong></td>
+                <td>換年級或換比賽標準時，先試改 2 篇作文並跟 AI 討論哪裡改太鬆或太嚴，微調好後請它「把這次討論的新標準存成記憶卡」，再改剩下的 24 篇！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>10.5 老師最常問的對話設定 FAQ（不用懂檔名也完全安心）</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="agentsFaqCaption">
+          <table>
+            <caption id="agentsFaqCaption" class="visually-hidden">透過對話設定 Antigravity 角色與指令常見疑問解答</caption>
+            <thead>
+              <tr>
+                <th scope="col">老師的真實疑問</th>
+                <th scope="col">朕 老師最白話的解法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>我完全看不懂什麼「MD 檔」，一定要自己建檔案或寫程式嗎？</strong></td>
+                <td><strong>完全不用！</strong> 您只要會跟 AI 聊天打字就好。討論完之後直接講一句「<em>請幫我把剛剛定案的角色跟指令建立並存在這個資料夾裡</em>」，Antigravity 會自己生出對應的檔案，老師一輩子不用自己打開那些設定檔！</td>
+              </tr>
+              <tr>
+                <td><strong>角色設定好之後，隔幾天想幫它多加一個新指令或改規矩怎麼辦？</strong></td>
+                <td>就像跟真人助理補充交辦事項一樣！只要在該資料夾的對話框打字：「<em>幫我幫這個資料夾的老師角色再加一條新指令：以後出學習單都要留兩倍書寫行距，順便幫我存進記憶卡</em>」，AI 就會自己修改好！</td>
+              </tr>
+              <tr>
+                <td><strong>腦袋一片空白，根本不知道該給 AI 設什麼條件才好怎麼辦？</strong></td>
+                <td>先開口問它就對了！貼上 10.2 的「範本 A」，告訴它您想教的年級與科目，請 Antigravity 先列出「它建議的 5 個角色設定方向」給您挑，用刪減或補充的方式像聊天一樣完成設定。</td>
+              </tr>
+              <tr>
+                <td><strong>為什麼今天打開資料夾，感覺 AI 好像忘了之前的設定？</strong></td>
+                <td>先看看左邊是不是真的開啟在您當初設好角色的那個子資料夾，然後按一下「開新對話」讓它重新開機載入。如果還是怪怪的，直接問它：「<em>請幫我檢查這個資料夾的角色記憶卡有沒有設定好？現在怎麼沒生效？</em>」，讓它自己幫您排查！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Chapter 11 -->
+      <section class="chapter page-view" id="ch11">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CHAPTER 11</span>
+          <h2>第 11 章｜技能複製、雙向備份與推廣避坑清單</h2>
+          <p class="chapter-lead">讓校內每位老師都能在 3 分鐘內複製並啟用這套教學技能庫。</p>
+        </div>
+
+        <h3>11.1 同事如何用 2 個動作，就把整套幫手搬到自己的電腦？</h3>
+        <div class="grid-2">
+          <div class="info-card">
+            <h4>動作一：下載喜歡的技能包（或整套 13 合輯）</h4>
+            <p>在本網站任一張卡片直接點擊 <strong>「下載完整技能包 (.zip)」</strong>，或按這顆 <a href="./downloads/all-teacher-skills.zip" download>一鍵打包下載全部 13 套技能合輯 (.zip)</a>。</p>
+            <p>（完全不用自己解壓縮，也不用找什麼隱藏系統資料夾！）</p>
+          </div>
+          <div class="info-card">
+            <h4>動作二：拖進對話框講一句話就裝好</h4>
+            <p>打開自己的 Antigravity，把剛剛下載好的 <code class="inline">.zip</code> 壓縮檔直接拖進聊天框，對它說一句：<strong>「請幫我安裝這套教學技能包，順便幫我檢查電腦還缺什麼工具！」</strong> 裝完講中文關鍵字（如「國語小考」、「發布作文」）就能立刻用！</p>
+          </div>
+        </div>
+
+        <h3>11.2 校內社群推廣避坑清單（白話 Q&amp;A）</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="faqTableCaption">
+          <table>
+            <caption id="faqTableCaption" class="visually-hidden">校內社群推廣避坑清單與常見問題解答</caption>
+            <thead>
+              <tr>
+                <th scope="col">常見問題</th>
+                <th scope="col">朕 老師實戰解法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>同事電腦裡沒有老師原本的 D 槽資料夾路徑怎麼辦？</strong></td>
+                <td>完全不用打開程式碼來改！只要直接對 Antigravity 說：「<em>幫我把國語考卷這支技能預設存檔的資料夾，改成我桌面上的『班級資料』資料夾</em>」，AI 就會自己幫您修改好設定！</td>
+              </tr>
+              <tr>
+                <td><strong>怕 AI 批改完直接發到 Padlet，有誤判會很尷尬？</strong></td>
+                <td>務必保留「先產出網頁或 Word 審核表，老師看過點頭後才批次發布」的兩段式流程，AI 永遠是助教，最後把關者一定是老師。</td>
+              </tr>
+              <tr>
+                <td><strong>晚上免費額度滿了或網路很慢怎麼辦？</strong></td>
+                <td>Antigravity 本身就具備直接看影片和聽聲音的能力！萬一外部批次工具卡住，直接把電腦裡的學生影片拖進對話框請它一支一支批改就行。</td>
+              </tr>
+              <tr>
+                <td><strong>Chrome 一直連不上命題大師或輔導系統？</strong></td>
+                <td>一樣用問的最快！在對話框打字：「<em>我現在連不上 Chrome 裡的命題大師／輔導系統，請幫我檢查連線設定是不是有缺漏，並告訴我 Chrome 畫面現在要點哪裡！</em>」</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="tech-note">
+          <summary>⚙️ 進階程式原理：手動技能資料夾路徑、Chrome 連線參數與故障排除指令</summary>
+          <div class="tech-note-body">
+            <ul>
+              <li><strong>全域技能目錄</strong>：手動安裝可將各技能資料夾解壓縮放置於 <code class="inline">%USERPROFILE%\.gemini\config\skills\&lt;skill-id&gt;\SKILL.md</code>，重啟後自動於 <code class="inline">/</code> 選單掃描註冊。</li>
+              <li><strong>本機多模態讀檔備援</strong>：外部批次 Python/Node 腳本若超時，Antigravity 對話介面會自動以內建 <code class="inline">read_file</code> 檢視本機影像與音軌。</li>
+              <li><strong>Chrome 除錯排查</strong>：確認桌面 Chrome 已開啟 <code class="inline">chrome://inspect/#remote-debugging</code>，且 <code class="inline">mcp_config.json</code> 中包含 <code class="inline">"chrome-devtools-mcp@latest", "--autoConnect"</code>。</li>
+            </ul>
+          </div>
+        </details>
+
+        <div data-skill-chapter="ch11"></div>
+      </section>
+
+      <!-- Conclusion -->
+      <section class="chapter page-view conclusion-chapter" id="conclusion">
+        <div class="chapter-header">
+          <span class="chapter-kicker">CONCLUSION</span>
+          <h2>結語｜寫在最後：把教學想像真正化為現實</h2>
+          <p class="chapter-lead">送給每位在教育現場默默耕耘、總想為孩子多做一點的老師夥伴。</p>
+        </div>
+        <blockquote class="conclusion-quote">
+          「AI 最迷人的價值，在於它能把老師腦海中的教學靈感真正化為現實。過去那些受限於技術門檻、覺得現成工具總差一點或不夠順手的功能，現在我們都能親手打造成真正想用、而且貼近班級需求的專屬好工具。」
+        </blockquote>
+        <div class="conclusion-signoff">
+          <p class="conclusion-note">
+            工具永遠是為了成全教育現場的溫度而生。希望這份手冊裡的每一支技能與網頁，都能成為您省下繁瑣行政時間的起點，把更多心力留給教室裡真正重要的人與對話。
+          </p>
+          <div class="author-seal-badge">
+            <img src="./assets/avatar-icon.jpg" alt="朕 老師 頭像" width="52" height="52" />
+            <div>
+              <strong>國小教師・朕 老師</strong>
+              <span>Antigravity 教師實戰推廣分享</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav id="chapterPager" class="chapter-pager" aria-label="章節翻頁導覽"></nav>
+
+      <footer class="footer">
+        <div><strong>Google Antigravity 教師實戰推廣手冊</strong>｜朕 老師 編著分享</div>
+        <div>已全面隱藏個人 API 金鑰、密碼與學生隱私資料｜最後更新：2026-12-04 09:32</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Sticky Navigation -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="手機版章節快速切換"></nav>
+
+  <!-- Skill Template Modal (Native <dialog>) -->
+  <dialog class="modal" id="skillModal" aria-labelledby="skillModalTitle" closedby="any">
+    <div class="modal-head">
+      <div>
+        <h2 class="modal-title" id="skillModalTitle">教學技能安裝與說明</h2>
+        <div id="skillModalPath" class="modal-path"></div>
+      </div>
+      <button type="button" class="btn" id="skillModalClose" autofocus>
+        <svg class="ico" aria-hidden="true"><use href="#ico-close" /></svg>
+        <span>關閉</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-install-tip">
+        <strong>🌟 老師最省力安裝法（免找隱藏資料夾、不用懂程式）：</strong><br>
+        ① 下載壓縮包後<strong>直接把 <code class="inline">.zip</code> 拖進 Antigravity 對話框</strong>，講一聲「<em>請幫我安裝這個技能</em>」；<br>
+        ② 或者直接按下方按鈕，複製整段「請 AI 自動安裝」的對話貼進去，AI 就會自己幫您全部建好！
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="skillModalAskInstallBtn">
+          <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+          <span>💬 複製「請 AI 自動安裝」對話指令</span>
+        </button>
+        <a class="btn btn-accent" id="skillModalZipBtn" href="#" download>
+          <svg class="ico" aria-hidden="true"><use href="#ico-package" /></svg>
+          <span>下載技能包 (.zip)</span>
+        </a>
+        <span class="copy-status" id="skillModalCopyStatus" role="status"></span>
+      </div>
+      <details class="tech-note">
+        <summary>⚙️ 進階程式原理：檢視給 AI 讀的 SKILL.md 原始規格書與手動放置路徑</summary>
+        <div class="tech-note-body">
+          <p>若習慣手動管理技能資料夾，請按 <kbd>Win</kbd> + <kbd>R</kbd> 開啟目錄，或直接複製／下載下方純文字規則檔：</p>
+          <p id="skillModalManualPath" class="modal-path" style="margin-bottom:10px;"></p>
+          <div class="modal-actions">
+            <button type="button" class="btn" id="skillModalCopyBtn">
+              <svg class="ico" aria-hidden="true"><use href="#ico-copy" /></svg>
+              <span>複製 SKILL.md 原文</span>
+            </button>
+            <button type="button" class="btn" id="skillModalDownloadBtn">
+              <svg class="ico" aria-hidden="true"><use href="#ico-download" /></svg>
+              <span>下載 SKILL.md 檔案</span>
+            </button>
+          </div>
+          <div class="code-block">
+            <div class="code-header"><span>SKILL.md（供 AI 執行的原始規格，已安全去敏）</span></div>
+            <pre id="skillModalCode"></pre>
+          </div>
+        </div>
+      </details>
+    </div>
+  </dialog>
+
+  <span class="visually-hidden" id="liveAnnouncer" role="status" aria-live="polite"></span>
+
+  <script src="skills-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
