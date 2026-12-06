@@ -1016,6 +1016,151 @@ kbd {
   margin-bottom: 24px;
 }
 
+.chapter-header.has-mascot,
+#overview .chapter-header.has-mascot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  text-align: left;
+}
+
+.chapter-header-text {
+  min-width: 0;
+}
+
+.chapter-mascot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 152px;
+}
+
+.chapter-mascot-frame {
+  width: 112px;
+  height: 112px;
+  padding: 6px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #FFFDF7 0%, #F5E6BE 100%);
+  border: 2px solid rgba(201, 138, 27, 0.58);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chapter-mascot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .chapter-mascot-frame:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+}
+
+.chapter-mascot-caption {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--primary);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  max-width: 152px;
+  overflow-wrap: break-word;
+}
+
+.callout.has-sticker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.callout-body {
+  min-width: 0;
+}
+
+.callout-body p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  max-width: 108px;
+}
+
+.callout-sticker-frame {
+  width: 82px;
+  height: 82px;
+  padding: 5px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #FFFDF7 0%, #F5E6BE 100%);
+  border: 2px solid rgba(201, 138, 27, 0.55);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.callout-sticker-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.callout-sticker-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.25;
+}
+
+[data-theme="dark"] .chapter-mascot-frame,
+[data-theme="dark"] .callout-sticker-frame {
+  background: linear-gradient(145deg, #FBF6EA 0%, #EAD9B2 100%);
+  border-color: rgba(232, 185, 86, 0.72);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="dark"] .chapter-mascot-caption {
+  background: rgba(232, 185, 86, 0.14);
+  border-color: rgba(232, 185, 86, 0.36);
+  color: #F5E6BE;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chapter-mascot-frame,
+  :root:not([data-theme="light"]) .callout-sticker-frame {
+    background: linear-gradient(145deg, #FBF6EA 0%, #EAD9B2 100%);
+    border-color: rgba(232, 185, 86, 0.72);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  :root:not([data-theme="light"]) .chapter-mascot-caption {
+    background: rgba(232, 185, 86, 0.14);
+    border-color: rgba(232, 185, 86, 0.36);
+    color: #F5E6BE;
+  }
+}
+
 .chapter-kicker {
   display: inline-block;
   font-size: 12px;
@@ -1336,6 +1481,8 @@ h4 {
 
 .url-chip {
   font-size: 13px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Distinct Dual-Layer Technical Note (for programmers / curious learners) */
@@ -2403,6 +2550,14 @@ html:not([data-view="mobile"]) .conclusion-chapter .chapter-header {
   text-align: center;
 }
 
+html:not([data-view="mobile"]) #overview .chapter-header.has-mascot {
+  text-align: left;
+}
+
+html:not([data-view="mobile"]) #overview .chapter-header.has-mascot .chapter-lead {
+  margin-inline: 0;
+}
+
 html:not([data-view="mobile"]) #overview .chapter-lead,
 html:not([data-view="mobile"]) .conclusion-chapter .chapter-lead {
   margin-inline: auto;
@@ -3128,6 +3283,61 @@ html[data-view="mobile"][data-layout-pref="mobile"] .mobile-bottom-nav {
 .mbnav-btn:disabled {
   opacity: 0.42;
   cursor: not-allowed;
+}
+
+html[data-view="mobile"] .chapter-header.has-mascot,
+html[data-view="mobile"] #overview .chapter-header.has-mascot {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+html[data-view="mobile"] .chapter-mascot {
+  width: 96px;
+  max-width: 96px;
+  gap: 4px;
+}
+
+html[data-view="mobile"] .chapter-mascot-frame {
+  width: 76px;
+  height: 76px;
+  padding: 4px;
+  border-radius: 14px;
+}
+
+html[data-view="mobile"] .chapter-mascot-frame img {
+  border-radius: 10px;
+}
+
+html[data-view="mobile"] .chapter-mascot-caption {
+  font-size: 10px;
+  line-height: 1.28;
+  padding: 3px 6px;
+  border-radius: 10px;
+  max-width: 100%;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+html[data-view="mobile"] .callout.has-sticker {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+html[data-view="mobile"] .callout-sticker {
+  max-width: 74px;
+}
+
+html[data-view="mobile"] .callout-sticker-frame {
+  width: 64px;
+  height: 64px;
+  padding: 4px;
+  border-radius: 12px;
+}
+
+html[data-view="mobile"] .callout-sticker-tag {
+  font-size: 10px;
 }
 
 @media print {
