@@ -206,7 +206,7 @@
     <main class="main" id="mainContent">
       <div class="mobile-status-bar" id="mobileStatusBar">
         <span class="mobile-mode-tag">📱 手機閱讀版</span>
-        <span>🕒 最後更新：<time datetime="2026-12-07T20:30+08:00">2026-12-07 20:30</time></span>
+        <span>🕒 最後更新：<time datetime="2026-12-08T20:25+08:00">2026-12-08 20:25</time></span>
       </div>
 
       <div id="searchStatusBanner" class="search-banner">
@@ -226,7 +226,7 @@
       <section class="hero">
         <div class="hero-top-row">
           <div class="hero-tag">🏫 國小教學現場｜AI 實戰備課與行政推廣</div>
-          <div class="hero-updated"><span>🕒 最後更新：<time datetime="2026-12-07T20:30+08:00">2026-12-07 20:30</time>（持續更新）</span></div>
+          <div class="hero-updated"><span>🕒 最後更新：<time datetime="2026-12-08T20:25+08:00">2026-12-08 20:25</time>（持續更新）</span></div>
         </div>
         <div class="hero-grid">
           <div class="hero-copy">
@@ -490,42 +490,72 @@
           </figure>
         </div>
 
-        <h3>2.1 老師最常用的 5 種連線小幫手（MCP / 外掛一覽）</h3>
+        <h3>2.1 朕 老師實戰盤點：教學「必裝 vs 選配」MCP 與外掛清單（含官方取得連結）</h3>
+        <div class="callout info">
+          <span class="callout-title">💡 先裝「3 大核心 MCP ＋ 1 個雲端外掛」，就夠跑 95% 教學任務！</span>
+          外掛不是裝越多越好！系統預設會將啟用中的工具說明放進每次對話裡，沒用到的外掛裝太多反而多耗對話額度。建議新電腦或同事入門先裝下面標示 <strong>⭐⭐⭐ 必裝</strong> 的項目即可上工，其餘依教學與開發需求選配。
+        </div>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mcpTableCaption">
           <table>
-            <caption id="mcpTableCaption" class="visually-hidden">常用連線外掛與教學功能一覽表</caption>
+            <caption id="mcpTableCaption" class="visually-hidden">朕 老師實戰盤點 MCP 與常用外掛分級清單及官方取得連結</caption>
             <thead>
               <tr>
-                <th scope="col">連線外掛名稱</th>
+                <th scope="col">外掛 / MCP 名稱</th>
+                <th scope="col" style="min-width:124px;white-space:nowrap;">推薦必裝等級</th>
                 <th scope="col">在教學現場幫老師做什麼？</th>
-                <th scope="col">需要準備什麼？</th>
+                <th scope="col">設定前準備</th>
+                <th scope="col">官方來源與取得連結</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Padlet 看板連線</strong></td>
-                <td>自動建立座號分欄看板、批量下載學生作業影片、看過審核後批次發布評語。</td>
-                <td>先在 Padlet 帳號設定複製一串個人專屬金鑰</td>
+                <td data-label="外掛 / MCP 名稱"><strong>padlet</strong><br><code class="inline">padlet-mcp</code></td>
+                <td data-label="推薦必裝等級"><span class="badge orange" style="white-space:nowrap;">⭐⭐⭐ 絕對必裝</span></td>
+                <td data-label="在教學現場幫老師做什麼？">自動建立座號分欄看板、批量下載學生影片、人工審閱後批次發布作文與評語，支撐說數學、上台發表、社會 4F 與課文看板。</td>
+                <td data-label="設定前準備">先在 Padlet 帳號設定複製一串個人專屬 API 金鑰</td>
+                <td data-label="官方來源與取得連結"><a href="https://github.com/mathruffian-dot/padlet-mcp" target="_blank" rel="noopener noreferrer">GitHub 專案頁 ↗</a></td>
               </tr>
               <tr>
-                <td><strong>Chrome 瀏覽器連線</strong></td>
-                <td>直接讀取老師自己在 Chrome 登入的命題大師題庫或同步臺南輔導系統（免記密碼）。</td>
-                <td>不用金鑰（在 Chrome 點一個開關即可）</td>
+                <td data-label="外掛 / MCP 名稱"><strong>chrome-devtools</strong><br><code class="inline">chrome-devtools-mcp</code></td>
+                <td data-label="推薦必裝等級"><span class="badge orange" style="white-space:nowrap;">⭐⭐⭐ 絕對必裝</span></td>
+                <td data-label="在教學現場幫老師做什麼？">讀取老師自己在 Chrome 登入的翰林命題大師題庫與臺南輔導系統（免記密碼），並讓 <code class="inline">/swarm</code> 團隊實機開瀏覽器截圖驗收網站與 RPG 遊戲。</td>
+                <td data-label="設定前準備">免金鑰（在桌面 Chrome 開啟遠端偵錯開關即可）</td>
+                <td data-label="官方來源與取得連結"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener noreferrer">Google ChromeDevTools GitHub ↗</a></td>
               </tr>
               <tr>
-                <td><strong>NotebookLM 筆記連線</strong></td>
-                <td>直接查詢老師整理在 NotebookLM 裡的研習簡報、課程計畫與共備筆記。</td>
-                <td>依螢幕提示點一下 Google 帳號驗證</td>
+                <td data-label="外掛 / MCP 名稱"><strong>notebooklm</strong><br><code class="inline">notebooklm-mcp-cli</code></td>
+                <td data-label="推薦必裝等級"><span class="badge orange" style="white-space:nowrap;">⭐⭐⭐ 教學必裝</span></td>
+                <td data-label="在教學現場幫老師做什麼？">直接查詢老師整理在 NotebookLM 裡的國語課文筆記（如《過故人莊》、七／八課學習單）、研習簡報與共備資料來生題。</td>
+                <td data-label="設定前準備">依提示以 Google 帳號點選完成驗證登入</td>
+                <td data-label="官方來源與取得連結"><a href="https://github.com/jacob-bd/notebooklm-mcp-cli" target="_blank" rel="noopener noreferrer">GitHub ↗</a> ｜ <a href="https://pypi.org/project/notebooklm-mcp-cli/" target="_blank" rel="noopener noreferrer">PyPI ↗</a></td>
               </tr>
               <tr>
-                <td><strong>Google 雲端文書外掛</strong></td>
-                <td>直接在對話中建立或整理 Google 文件、試算表、簡報、行事曆與雲端硬碟。</td>
-                <td>在 Antigravity 外掛商店登入 Google 授權</td>
+                <td data-label="外掛 / MCP 名稱"><strong>Google Drive 外掛</strong><br><code class="inline">gdrive</code>（Plugin）</td>
+                <td data-label="推薦必裝等級"><span class="badge orange" style="white-space:nowrap;">⭐⭐⭐ 備份必裝</span></td>
+                <td data-label="在教學現場幫老師做什麼？">支撐 <code class="inline">skills-backup</code> 自動雙向備份全部教學技能至雲端硬碟，以及自動上傳研習或盤後分析 PDF 報告。</td>
+                <td data-label="設定前準備">在 Antigravity 外掛商店（Plugins）登入 Google 帳號授權</td>
+                <td data-label="官方來源與取得連結">Antigravity 內建 Plugins 商店搜尋 <strong>Google Drive</strong>（如需試算表／文件再選配 <strong>Sheets／Docs</strong>）</td>
               </tr>
               <tr>
-                <td><strong>Canva 與網頁發布外掛</strong></td>
-                <td>協助檢視海報／簡報文案，或把做好的數學遊戲網頁一鍵推上網路讓學生掃碼。</td>
-                <td>依需求於外掛區授權連結帳號</td>
+                <td data-label="外掛 / MCP 名稱"><strong>agy-fast</strong><br><code class="inline">agy-fast</code>（Plugin）</td>
+                <td data-label="推薦必裝等級"><span class="badge blue" style="white-space:nowrap;">⭐⭐ 推薦加速</span></td>
+                <td data-label="在教學現場幫老師做什麼？">搭配 <code class="inline">/swarm</code> 製作推廣網站或《過故人莊》RPG 等大型專案時，將多檔搜尋與改寫批次處理，明顯縮短等待並減少系統負荷。</td>
+                <td data-label="設定前準備">從 Antigravity 外掛商店安裝啟用（免帳號）</td>
+                <td data-label="官方來源與取得連結"><a href="https://github.com/INK-Q/agy-fast" target="_blank" rel="noopener noreferrer">GitHub 專案頁 ↗</a></td>
+              </tr>
+              <tr>
+                <td data-label="外掛 / MCP 名稱"><strong>codebase-memory-mcp</strong></td>
+                <td data-label="推薦必裝等級"><span class="badge" style="white-space:nowrap;">⭐ 進階開發選配</span></td>
+                <td data-label="在教學現場幫老師做什麼？">製作跨多支 HTML／CSS／JS 檔案的互動教具或遊戲時，快速建立函式結構索引；若僅使用現成教學技能批改、出題可免裝。</td>
+                <td data-label="設定前準備">本機自動建立專案索引圖譜（免帳號金鑰）</td>
+                <td data-label="官方來源與取得連結"><a href="https://github.com/DeusData/codebase-memory-mcp" target="_blank" rel="noopener noreferrer">GitHub 專案頁 ↗</a></td>
+              </tr>
+              <tr>
+                <td data-label="外掛 / MCP 名稱"><strong>windows-mcp</strong></td>
+                <td data-label="推薦必裝等級"><span class="badge" style="white-space:nowrap;">⭐ 桌面操控選配</span></td>
+                <td data-label="在教學現場幫老師做什麼？">讓 AI 模擬滑鼠與鍵盤操作非瀏覽器的 Windows 桌面軟體；一般 Word 轉 PDF 與 Chrome 作業皆不依賴它，極簡部署可省去。</td>
+                <td data-label="設定前準備">本機搭配 Python <code class="inline">uvx</code> 執行（免帳號金鑰）</td>
+                <td data-label="官方來源與取得連結"><a href="https://github.com/CursorTouch/Windows-MCP" target="_blank" rel="noopener noreferrer">GitHub ↗</a> ｜ <a href="https://pypi.org/project/windows-mcp/" target="_blank" rel="noopener noreferrer">PyPI ↗</a></td>
               </tr>
             </tbody>
           </table>
@@ -598,7 +628,8 @@
             </div>
             <ul>
               <li><strong>Chrome 遠端偵錯手動開啟</strong>：於桌面 Chrome 網址列開啟 <code class="inline">chrome://inspect/#remote-debugging</code>，勾選 <strong>Enable remote debugging</strong>，或以偵錯埠 <code class="inline">--remote-debugging-port=9222</code> 建立啟動捷徑。</li>
-              <li><strong>內建 Plugins</strong>：Google Workspace（<code class="inline">gdocs</code> / <code class="inline">gsheets</code> / <code class="inline">gslides</code> / <code class="inline">gdrive</code> / <code class="inline">gcalendar</code> / <code class="inline">gmail</code>）與 <code class="inline">canva</code> / <code class="inline">netlify</code> / <code class="inline">vercel</code> / <code class="inline">firebase</code> 可直接於 Plugins 面板一鍵 OAuth 登入。</li>
+              <li><strong>進階開發選配項目（如上表）</strong>：若常進行多檔案網頁開發，可加裝 <code class="inline">codebase-memory-mcp</code> 或桌面操控 <code class="inline">windows-mcp</code>（透過 <code class="inline">uvx.exe windows-mcp serve --transport stdio</code> 啟動）。</li>
+              <li><strong>內建 Plugins 與額度瘦身</strong>：Google Workspace（<code class="inline">gdrive</code> / <code class="inline">gsheets</code> / <code class="inline">gdocs</code> / <code class="inline">gslides</code> / <code class="inline">gcalendar</code> / <code class="inline">gmail</code>）與 <code class="inline">agy-fast</code> 可於 Antigravity Plugins 面板啟用與 OAuth 登入；<strong>長期未使用的外掛（例如跨平台雲端或醫療 API 等）建議於 Plugins 面板暫時停用</strong>，能減少每輪系統提示詞佔用的 Context Token。</li>
             </ul>
           </div>
         </details>
@@ -1810,7 +1841,7 @@
 
       <footer class="footer">
         <div><strong>Google Antigravity 教師實戰推廣手冊</strong>｜朕 老師 編著分享</div>
-        <div>已全面隱藏個人 API 金鑰、密碼與學生隱私資料｜最後更新：2026-12-07 20:30</div>
+        <div>已全面隱藏個人 API 金鑰、密碼與學生隱私資料｜最後更新：2026-12-08 20:25</div>
       </footer>
     </main>
   </div>
