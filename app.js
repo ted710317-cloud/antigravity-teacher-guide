@@ -4,7 +4,7 @@
   const PAGE_META = [
     { id: "overview", label: "總覽｜手冊導讀與技能地圖" },
     { id: "ch1", label: "第 1 章｜認識 Antigravity 與安裝入門" },
-    { id: "ch2", label: "第 2 章｜替 AI 接上 Padlet 與 Chrome 連線" },
+    { id: "ch2", label: "第 2 章｜替 AI 裝上好用的「雙手」：必裝外掛與安全連線" },
     { id: "ch3", label: "第 3 章｜國語出題、作文診斷／紅筆批改與發布" },
     { id: "ch4", label: "第 4 章｜說數學與上台發表影音批改" },
     { id: "ch5", label: "第 5 章｜社會 4F 反思與題庫資料庫" },
